@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+build
+prisma/*.db
+prisma/*.db-journal
+.env
+*.tsbuildinfo
+next-env.d.ts

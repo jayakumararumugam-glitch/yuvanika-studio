@@ -1,0 +1,89 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model PortfolioItem {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  tagline         String
+  serviceType     String   // WEB_3D | WEB_2D | AD_VIDEO
+  domain          String   // LUXURY | SAAS | REAL_ESTATE | TECH | FOOD_BEV
+  aestheticPreset String
+  commercialGoal  String
+  deliverables    String   // JSON string array
+  metricsJson     String   // JSON object of commercial metrics
+  sceneConfigJson String   // JSON object for 3D/2D/Video sample preview
+  featured        Boolean  @default(false)
+  createdAt       DateTime @default(now())
+}
+
+model EstimateQuote {
+  id                   String           @id @default(cuid())
+  referenceCode        String           @unique
+  clientName           String
+  clientEmail          String
+  company              String
+  domain               String
+  aestheticPreset      String
+  selectedServicesJson String           // JSON array: ["WEB_3D", "WEB_2D", "AD_VIDEO"]
+  complexityTier       String           // LAUNCHPAD | GROWTH | FLAGSHIP
+  addonsJson           String           // JSON array of addon IDs
+  timelineTier         String           // STANDARD | RUSH
+  estimatedMin         Int
+  estimatedMax         Int
+  estimatedWeeks       Int
+  milestonesJson       String           // JSON array of payment milestones
+  notes                String           @default("")
+  status               String           @default("NEW") // NEW | REVIEWING | PROPOSAL_SENT | WON | ARCHIVED
+  createdAt            DateTime         @default(now())
+  bookings             BookingRequest[]
+}
+
+model BookingRequest {
+  id            String         @id @default(cuid())
+  quoteId       String?
+  quote         EstimateQuote? @relation(fields: [quoteId], references: [id], onDelete: SetNull)
+  clientName    String
+  clientEmail   String
+  preferredDate String
+  preferredSlot String
+  timezone      String
+  notes         String         @default("")
+  status        String         @default("SCHEDULED") // SCHEDULED | COMPLETED | CANCELLED
+  createdAt     DateTime       @default(now())
+}
+
+model ClientProject {
+  id               String         @id @default(cuid())
+  projectCode      String         @unique
+  clientName       String
+  company          String
+  title            String
+  domain           String
+  serviceType      String
+  currentStage     String         // DISCOVERY | CONCEPT_3D | PROTOTYPE | REVISION | LAUNCHED
+  progressPercent  Int
+  budgetFormatted  String
+  milestonesJson   String         // JSON array of project milestones
+  deliverablesJson String         // JSON array of deliverable items
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  revisions        RevisionNote[]
+}
+
+model RevisionNote {
+  id            String        @id @default(cuid())
+  projectId     String
+  project       ClientProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  milestoneName String
+  author        String
+  comment       String
+  status        String        @default("OPEN") // OPEN | IN_PROGRESS | RESOLVED
+  createdAt     DateTime      @default(now())
+}
