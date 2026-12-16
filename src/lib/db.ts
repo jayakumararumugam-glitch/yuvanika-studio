@@ -14,7 +14,7 @@ function createPrismaClient() {
   }
 
   const adapter = new PrismaLibSQL({
-    url,
+    url: process.env.TURSO_DATABASE_URL!,
     authToken: process.env.TURSO_AUTH_TOKEN,
   });
 
