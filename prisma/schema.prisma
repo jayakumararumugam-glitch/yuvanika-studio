@@ -5,7 +5,7 @@ previewFeatures = ["driverAdapters"]
 
 datasource db {
   provider = "sqlite"
-  url      = "file:./dev.db"
+  url = env("DATABASE_URL")
 }
 
 model PortfolioItem {
