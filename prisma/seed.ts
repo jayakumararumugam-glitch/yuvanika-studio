@@ -1,6 +1,18 @@
+import "dotenv/config";
 import { PrismaClient } from "@prisma/client";
+import { PrismaLibSQL } from "@prisma/adapter-libsql";
 
-const prisma = new PrismaClient();
+const url = process.env.TURSO_DATABASE_URL;
+const authToken = process.env.TURSO_AUTH_TOKEN;
+
+if (!url) {
+  throw new Error("Missing TURSO_DATABASE_URL environment variable.");
+}
+
+const adapter = new PrismaLibSQL({ url, authToken });
+const prisma = new PrismaClient({ adapter });
+
+//const prisma = new PrismaClient();
 
 async function main() {
   console.log("Seeding Yuvanika Studio database...");
