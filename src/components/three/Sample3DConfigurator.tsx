@@ -1,11 +1,10 @@
 "use client";
 
-import { useState, useRef, Suspense } from "react";
+import { useState, useRef, Suspense, type MutableRefObject } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import {
   OrbitControls,
   Float,
-  Html,
   Environment,
   Lightformer,
   ContactShadows,
@@ -58,9 +57,8 @@ function ConfiguratorMesh({
   metalness,
   roughness,
   exploded,
-  hotspots,
-  activeHotspot,
-  setActiveHotspot,
+  hotspotCount,
+  hotspotRefs,
 }: {
   shape: string;
   color: string;
@@ -68,24 +66,43 @@ function ConfiguratorMesh({
   metalness: number;
   roughness: number;
   exploded: boolean;
-  hotspots: HotspotItem[];
-  activeHotspot: number;
-  setActiveHotspot: (idx: number) => void;
+  hotspotCount: number;
+  hotspotRefs: MutableRefObject<(HTMLButtonElement | null)[]>;
 }) {
   const ref = useRef<THREE.Group>(null);
+  const projVec = useRef(new THREE.Vector3());
   const offset = exploded ? 0.42 : 0;
-
-  useFrame((_, delta) => {
-    if (ref.current) {
-      ref.current.rotation.y += delta * 0.28;
-    }
-  });
 
   const positions: [number, number, number][] = [
     [1.1, 0.75 + offset * 0.6, 0.3],
     [-1.1, -0.25, 0.5],
     [0.2, -0.95 - offset * 0.4, -0.4],
   ];
+
+  useFrame((state, delta) => {
+    if (!ref.current) return;
+    ref.current.rotation.y += delta * 0.28;
+    ref.current.updateWorldMatrix(true, false);
+
+    const count = Math.min(hotspotCount, positions.length);
+    for (let i = 0; i < count; i++) {
+      const btn = hotspotRefs.current[i];
+      if (!btn) continue;
+
+      const [px, py, pz] = positions[i];
+      projVec.current.set(px, py, pz);
+      ref.current.localToWorld(projVec.current);
+      projVec.current.project(state.camera);
+
+      const inView = projVec.current.z >= -1 && projVec.current.z <= 1;
+      const x = (projVec.current.x * 0.5 + 0.5) * state.size.width;
+      const y = (-projVec.current.y * 0.5 + 0.5) * state.size.height;
+
+      btn.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      btn.style.opacity = inView ? "1" : "0";
+      btn.style.pointerEvents = inView ? "auto" : "none";
+    }
+  });
 
   return (
     <Float speed={1.5} floatIntensity={0.32}>
@@ -163,23 +180,6 @@ function ConfiguratorMesh({
             </mesh>
           </group>
         )}
-
-        {hotspots.slice(0, 3).map((spot, idx) => (
-          <Html key={spot.label} position={positions[idx]} center distanceFactor={6}>
-            <button
-              type="button"
-              onClick={() => setActiveHotspot(idx)}
-              className={`flex h-7 w-7 items-center justify-center rounded-full border-2 text-xs font-bold transition shadow-lg ${
-                activeHotspot === idx
-                  ? "border-white bg-gradient-to-br from-violet-600 to-fuchsia-500 text-white scale-110"
-                  : "border-indigo-300 bg-white text-indigo-950 hover:scale-105"
-              }`}
-              title={spot.label}
-            >
-              {idx + 1}
-            </button>
-          </Html>
-        ))}
       </group>
     </Float>
   );
@@ -200,6 +200,7 @@ export function Sample3DConfigurator({
   const [activeHotspot, setActiveHotspot] = useState(0);
   const [exploded, setExploded] = useState(false);
   const [camView, setCamView] = useState<CamView>("overview");
+  const hotspotRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const selectedFinish = FINISH_PRESETS[finishIdx];
   const activeColor = selectedFinish.color ?? primaryColor;
@@ -277,38 +278,40 @@ export function Sample3DConfigurator({
             </div>
           }
         >
-          <Canvas dpr={[1, 2]} camera={{ position: [0, 0.3, 4.3], fov: 42 }}>
-            <ConfiguratorCamera view={camView} />
-            <ambientLight intensity={1.15} />
-            <directionalLight position={[4, 5, 4]} intensity={2.2} color="#FFFFFF" />
-            <pointLight position={[-4, -2, 3]} intensity={2.4} color={activeColor} />
-            <pointLight position={[3, -3, -2]} intensity={1.6} color={secondaryColor} />
-            <Suspense fallback={null}>
-              <Environment resolution={256}>
-                <group rotation={[-Math.PI / 3, 0, 1]}>
-                  <Lightformer
-                    form="rect"
-                    intensity={3}
-                    position={[0, 5, -2]}
-                    scale={[10, 4, 1]}
-                    color="#FFFFFF"
-                  />
-                  <Lightformer
-                    form="circle"
-                    intensity={2.2}
-                    position={[-4, 2, 3]}
-                    scale={4}
-                    color={activeColor}
-                  />
-                  <Lightformer
-                    form="ring"
-                    intensity={2}
-                    position={[4, -1, 2]}
-                    scale={4}
-                    color={secondaryColor}
-                  />
-                </group>
-              </Environment>
+          <>
+            <Canvas dpr={[1, 2]} camera={{ position: [0, 0.3, 4.3], fov: 42 }}>
+              <ConfiguratorCamera view={camView} />
+              <ambientLight intensity={1.15} />
+              <directionalLight position={[4, 5, 4]} intensity={2.2} color="#FFFFFF" />
+              <pointLight position={[-4, -2, 3]} intensity={2.4} color={activeColor} />
+              <pointLight position={[3, -3, -2]} intensity={1.6} color={secondaryColor} />
+              <Suspense fallback={null}>
+                <Environment resolution={256}>
+                  <group rotation={[-Math.PI / 3, 0, 1]}>
+                    <Lightformer
+                      form="rect"
+                      intensity={3}
+                      position={[0, 5, -2]}
+                      scale={[10, 4, 1]}
+                      color="#FFFFFF"
+                    />
+                    <Lightformer
+                      form="circle"
+                      intensity={2.2}
+                      position={[-4, 2, 3]}
+                      scale={4}
+                      color={activeColor}
+                    />
+                    <Lightformer
+                      form="ring"
+                      intensity={2}
+                      position={[4, -1, 2]}
+                      scale={4}
+                      color={secondaryColor}
+                    />
+                  </group>
+                </Environment>
+              </Suspense>
 
               <ConfiguratorMesh
                 shape={shape}
@@ -317,9 +320,8 @@ export function Sample3DConfigurator({
                 metalness={selectedFinish.metalness}
                 roughness={selectedFinish.roughness}
                 exploded={exploded}
-                hotspots={hotspots}
-                activeHotspot={activeHotspot}
-                setActiveHotspot={setActiveHotspot}
+                hotspotCount={hotspots.length}
+                hotspotRefs={hotspotRefs}
               />
               <ContactShadows
                 position={[0, -1.55, 0]}
@@ -329,9 +331,32 @@ export function Sample3DConfigurator({
                 far={4}
                 color={activeColor}
               />
-            </Suspense>
-            <OrbitControls enableZoom={false} enablePan={false} />
-          </Canvas>
+              <OrbitControls enableZoom={false} enablePan={false} />
+            </Canvas>
+
+            {/* Projected 3D hotspot overlay rendered in the main React tree */}
+            <div className="pointer-events-none absolute inset-0 overflow-hidden">
+              {hotspots.slice(0, 3).map((spot, idx) => (
+                <button
+                  key={spot.label}
+                  ref={(el) => {
+                    hotspotRefs.current[idx] = el;
+                  }}
+                  type="button"
+                  onClick={() => setActiveHotspot(idx)}
+                  style={{ opacity: 0, pointerEvents: "none" }}
+                  className={`absolute top-0 left-0 flex h-7 w-7 items-center justify-center rounded-full border-2 text-xs font-bold transition-colors shadow-lg ${
+                    activeHotspot === idx
+                      ? "border-white bg-gradient-to-br from-violet-600 to-fuchsia-500 text-white"
+                      : "border-indigo-300 bg-white text-indigo-950 hover:border-violet-400"
+                  }`}
+                  title={spot.label}
+                >
+                  {idx + 1}
+                </button>
+              ))}
+            </div>
+          </>
         </WebGLGuard>
       </div>
 
