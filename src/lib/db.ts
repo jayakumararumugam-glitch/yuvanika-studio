@@ -9,6 +9,9 @@ if (!url) {
   throw new Error("Missing TURSO_DATABASE_URL environment variable.");
 }
 
+if (!url.startsWith("libsql://") && !url.startsWith("https://")) {
+  throw new Error(`Invalid TURSO_DATABASE_URL protocol: ${url.slice(0, 12)}`);
+}
 const adapter = new PrismaLibSql({
   url,
   authToken,
