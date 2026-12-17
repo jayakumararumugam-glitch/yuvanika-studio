@@ -5,6 +5,9 @@ import { PrismaLibSql } from "@prisma/adapter-libsql";
 const url = process.env.TURSO_DATABASE_URL;
 const authToken = process.env.TURSO_AUTH_TOKEN;
 
+console.log("[db] TURSO_DATABASE_URL present:", Boolean(url), "prefix:", url?.slice(0, 10));
+console.log("[db] TURSO_AUTH_TOKEN present:", Boolean(authToken));
+
 if (!url) {
   throw new Error("Missing TURSO_DATABASE_URL environment variable.");
 }
