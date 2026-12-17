@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { AestheticCommercialHero } from "@/components/commercial/AestheticCommercialHero";
+import { StudioShowreelSection } from "@/components/commercial/StudioShowreelSection";
 import { PortfolioCard } from "@/components/commercial/PortfolioCard";
 import { PortfolioPreviewRenderer } from "@/components/commercial/PortfolioPreviewRenderer";
 import { Mini3DOrnament } from "@/components/three/Mini3DOrnament";
@@ -33,6 +34,9 @@ export default async function HomePage() {
 
   return (
     <div>
+      {/* Studio Showreel Section */}
+      <StudioShowreelSection />
+
       {/* 1. Full-Bleed Sleek 3D Hero + Live Aesthetic-to-Commercial Bridge */}
       <AestheticCommercialHero />
 
