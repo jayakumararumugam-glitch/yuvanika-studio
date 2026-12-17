@@ -1,6 +1,6 @@
 import "server-only";
 import { PrismaClient } from "@prisma/client";
-import { PrismaLibSql } from "@prisma/adapter-libsql";
+import { PrismaLibSQL } from "@prisma/adapter-libsql";
 
 const url = process.env.TURSO_DATABASE_URL;
 const authToken = process.env.TURSO_AUTH_TOKEN;
@@ -15,7 +15,7 @@ if (!url) {
 if (!url.startsWith("libsql://") && !url.startsWith("https://")) {
   throw new Error(`Invalid TURSO_DATABASE_URL protocol: ${url.slice(0, 12)}`);
 }
-const adapter = new PrismaLibSql({
+const adapter = new PrismaLibSQL({
   url,
   authToken,
 });
