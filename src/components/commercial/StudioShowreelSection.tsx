@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Globe2, Volume2, VolumeX } from "lucide-react";
+import { ArrowRight, Globe2 } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 
 const CAPABILITY_TAGS = [
@@ -13,28 +12,6 @@ const CAPABILITY_TAGS = [
 ];
 
 export function StudioShowreelSection() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [isMuted, setIsMuted] = useState(true);
-
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.muted = isMuted;
-    }
-  }, [isMuted]);
-
-  const toggleSound = () => {
-    const nextMuted = !isMuted;
-    setIsMuted(nextMuted);
-
-    const video = videoRef.current;
-    if (video) {
-      video.muted = nextMuted;
-      if (video.paused) {
-        video.play().catch(() => {});
-      }
-    }
-  };
-
   return (
     <section className="relative overflow-hidden border-b border-slate-200 bg-white">
       <div className="agency-container py-10 sm:py-14 lg:py-16">
@@ -91,36 +68,16 @@ export function StudioShowreelSection() {
               <div className="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-2xl shadow-slate-950/20">
                 <div className="relative aspect-video w-full bg-slate-950">
                   <video
-                    ref={videoRef}
                     autoPlay
-                    muted={isMuted}
+                    muted
                     loop
                     playsInline
+                    controls
                     preload="metadata"
                     className="h-full w-full object-contain"
                   >
-                    <source src="/videos/yuvanika-ad.mp4" type="video/mp4" />
+                    <source src="/videos/Yuvanika_Cafe_%20Landscape.mp4" type="video/mp4" />
                   </video>
-
-                  <button
-                    type="button"
-                    onClick={toggleSound}
-                    aria-pressed={!isMuted}
-                    aria-label={isMuted ? "Turn sound on" : "Turn sound off"}
-                    className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-slate-950/70 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md transition-colors hover:bg-slate-950/90"
-                  >
-                    {isMuted ? (
-                      <>
-                        <VolumeX className="h-3.5 w-3.5 text-slate-300" aria-hidden="true" />
-                        <span>Sound Off</span>
-                      </>
-                    ) : (
-                      <>
-                        <Volume2 className="h-3.5 w-3.5 text-blue-400" aria-hidden="true" />
-                        <span>Sound On</span>
-                      </>
-                    )}
-                  </button>
                 </div>
               </div>
               <p className="mt-2.5 text-right font-mono-code text-[11px] text-slate-500">
