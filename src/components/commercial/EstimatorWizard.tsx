@@ -24,6 +24,7 @@ import {
   COMPLEXITY_MULTIPLIERS,
   ADDON_CATALOG,
   calculateEstimate,
+  formatDualRange,
   type ComplexityTier,
   type TimelineTier,
 } from "@/lib/pricing/calculator";
@@ -649,6 +650,35 @@ export function EstimatorWizard({
                 ~{breakdown.estimatedWeeks} weeks
               </span>
             </div>
+
+            {/* Enhanced Indicative Cost & Dual Currency Display */}
+            <div className="mt-4 rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50/80 to-indigo-50/50 p-4">
+              <div className="flex items-center justify-between">
+                <span className="font-mono-code text-[11px] font-semibold uppercase tracking-wider text-violet-800">
+                  Indicative Project Estimate
+                </span>
+                <span className="rounded-full bg-violet-200/70 px-2 py-0.5 text-[10px] font-semibold text-violet-900">
+                  Non-Binding Baseline
+                </span>
+              </div>
+              <p className="mt-1.5 font-display text-xl font-bold text-slate-950">
+                {formatDualRange(breakdown.totalMin, breakdown.totalMax).usd}
+              </p>
+              <p className="text-xs font-medium text-slate-600">
+                {formatDualRange(breakdown.totalMin, breakdown.totalMax).inr}
+              </p>
+              {breakdown.bundleDiscountRate > 0 && (
+                <p className="mt-2 text-[11px] font-semibold text-emerald-700 flex items-center gap-1">
+                  <Check className="h-3 w-3" />
+                  {Math.round(breakdown.bundleDiscountRate * 100)}% Multi-Service Bundle Discount Applied
+                </p>
+              )}
+            </div>
+
+            <p className="mt-2 text-[11px] text-slate-500 italic">
+              *Estimates are indicative baselines. Final pricing and milestones are confirmed in a formal written proposal after brief review.
+            </p>
+
             <p className="mt-1.5 text-xs text-slate-500">
               Domain Aesthetic: {activePreset.label}
             </p>

@@ -206,43 +206,43 @@ export default function ClientPortalPage() {
       {project && (
         <div className="space-y-8">
           {/* Header & Progress */}
-          <div className="rounded-2xl border border-indigo-200 bg-white p-6 shadow-sm">
+          <div className="rounded-2xl border border-indigo-200 bg-white p-6 shadow-sm space-y-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-violet-100 border border-violet-300 px-2.5 py-0.5 font-mono-code text-xs font-semibold text-violet-800">
-                    {project.projectCode}
+                  <span className="rounded-full bg-violet-100 border border-violet-300 px-3 py-1 font-mono-code text-xs font-semibold text-violet-800">
+                    Project Code: {project.projectCode}
                   </span>
-                  <span className="rounded-full bg-amber-100 px-2.5 py-0.5 font-mono-code text-xs font-semibold text-amber-900">
+                  <span className="rounded-full bg-indigo-100 border border-indigo-300 px-3 py-1 font-mono-code text-xs font-semibold text-indigo-900 uppercase">
                     Stage: {project.currentStage}
                   </span>
                 </div>
-                <h2 className="mt-3 font-display text-2xl font-bold text-slate-950">
+                <h2 className="mt-3 font-display text-2xl font-bold text-slate-950 sm:text-3xl">
                   {project.title}
                 </h2>
                 <p className="mt-1 text-sm text-slate-600">
-                  Client: {project.clientName} · {project.company} · Scope:{" "}
-                  {project.serviceType}
+                  Client Stakeholder: <strong className="text-slate-900">{project.clientName}</strong> ({project.company}) · Domain Aesthetic: <span className="font-medium text-slate-900">{project.domain}</span> · Service Scope: <span className="font-medium text-slate-900">{project.serviceType}</span>
                 </p>
               </div>
-              <div className="text-right">
-                <p className="text-xs text-slate-500">Contract Budget</p>
-                <p className="font-display text-2xl font-bold text-slate-950">
+              <div className="text-right bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <p className="text-xs text-slate-500 uppercase tracking-wider font-mono-code">Contract Budget</p>
+                <p className="mt-1 font-display text-2xl font-bold text-slate-950">
                   {project.budgetFormatted}
                 </p>
               </div>
             </div>
 
-            <div className="mt-6">
-              <div className="flex justify-between text-xs mb-1.5">
-                <span className="text-slate-600 font-medium">
-                  Overall Production Progress
+            <div>
+              <div className="flex justify-between text-xs mb-2">
+                <span className="text-slate-700 font-semibold flex items-center gap-1.5">
+                  <Clock className="h-4 w-4 text-violet-600" />
+                  Overall Production Completion Progress
                 </span>
-                <span className="font-mono-code font-bold text-emerald-700">
+                <span className="font-mono-code font-bold text-emerald-700 text-sm">
                   {project.progressPercent}%
                 </span>
               </div>
-              <div className="h-3 w-full overflow-hidden rounded-full bg-indigo-100">
+              <div className="h-3 w-full overflow-hidden rounded-full bg-indigo-50 border border-indigo-100">
                 <div
                   className="h-full rounded-full bg-gradient-to-r from-violet-600 via-fuchsia-500 to-emerald-500 transition-all duration-500"
                   style={{ width: `${project.progressPercent}%` }}
