@@ -9,6 +9,8 @@ import {
   Plus,
   CheckCircle2,
   AlertCircle,
+  Upload,
+  Film,
 } from "lucide-react";
 import { formatCurrency, formatINR } from "@/lib/pricing/calculator";
 import { DOMAIN_LIST } from "@/lib/aesthetics";
@@ -80,6 +82,12 @@ export default function AdminConsolePage() {
   const [newKpiLabel, setNewKpiLabel] = useState("Conversion Uplift");
   const [publishing, setPublishing] = useState(false);
   const [publishSuccess, setPublishSuccess] = useState<string | null>(null);
+  const [publishTab, setPublishTab] = useState<"AD_UPLOAD" | "CASE_STUDY">("AD_UPLOAD");
+  const [adFile, setAdFile] = useState<File | null>(null);
+  const [externalVideoUrl, setExternalVideoUrl] = useState("");
+  const [adDuration, setAdDuration] = useState("0:30");
+  const [adHook, setAdHook] = useState("");
+  const [adError, setAdError] = useState<string | null>(null);
 
   const fetchOverview = async (code: string) => {
     setLoading(true);
@@ -168,6 +176,57 @@ export default function AdminConsolePage() {
         setNewGoal("");
         await fetchOverview(authedPasscode);
       }
+    } finally {
+      setPublishing(false);
+    }
+  };
+
+  const handleUploadRealAd = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!authedPasscode) return;
+    setPublishing(true);
+    setPublishSuccess(null);
+    setAdError(null);
+    try {
+      const formData = new FormData();
+      formData.append("title", newTitle);
+      formData.append("tagline", newTagline);
+      formData.append("domain", newDomain);
+      formData.append("commercialGoal", newGoal);
+      formData.append("duration", adDuration);
+      formData.append("hook", adHook || newTagline);
+      formData.append("kpiValue", newKpiValue);
+      formData.append("kpiLabel", newKpiLabel);
+      if (adFile) {
+        formData.append("file", adFile);
+      }
+      if (externalVideoUrl.trim()) {
+        formData.append("externalVideoUrl", externalVideoUrl.trim());
+      }
+
+      const res = await fetch("/api/admin/ads/upload", {
+        method: "POST",
+        headers: { "x-admin-passcode": authedPasscode },
+        body: formData,
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setAdError(json.error ?? "Failed to upload Ad video.");
+        return;
+      }
+
+      setPublishSuccess(
+        `Published real Ad "${newTitle}"! Live at /work and streaming from ${json.videoUrl}`
+      );
+      setNewTitle("");
+      setNewTagline("");
+      setNewGoal("");
+      setAdHook("");
+      setExternalVideoUrl("");
+      setAdFile(null);
+      await fetchOverview(authedPasscode);
+    } catch {
+      setAdError("Network error uploading Ad video.");
     } finally {
       setPublishing(false);
     }
@@ -429,94 +488,251 @@ export default function AdminConsolePage() {
           </div>
         </section>
 
-        <section className="col-span-1 min-w-0 lg:col-span-6 rounded-2xl border border-indigo-100 bg-white p-6 shadow-sm">
-          <h2 className="font-display text-xl font-bold text-slate-950 mb-4 flex items-center gap-2">
-            <Plus className="h-5 w-5 text-fuchsia-600" />
-            Publish New Portfolio Case Study
-          </h2>
-          <form onSubmit={handleCreatePortfolio} className="space-y-3">
-            <input
-              type="text"
-              required
-              value={newTitle}
-              onChange={(e) => setNewTitle(e.target.value)}
-              placeholder="Project Title (e.g. Aether Audio · 3D Speaker)"
-              className="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3.5 py-2.5 text-xs text-slate-900"
-            />
-            <input
-              type="text"
-              required
-              value={newTagline}
-              onChange={(e) => setNewTagline(e.target.value)}
-              placeholder="One-line commercial tagline"
-              className="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3.5 py-2.5 text-xs text-slate-900"
-            />
-            <div className="grid grid-cols-2 gap-3">
-              <select
-                value={newService}
-                onChange={(e) =>
-                  setNewService(e.target.value as "WEB_3D" | "WEB_2D" | "AD_VIDEO")
-                }
-                className="rounded-xl border border-slate-300 bg-slate-50/70 px-3 py-2 text-xs text-slate-900"
+        <section className="col-span-1 min-w-0 lg:col-span-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-display text-xl font-bold text-slate-950 flex items-center gap-2">
+              {publishTab === "AD_UPLOAD" ? (
+                <Film className="h-5 w-5 text-orange-600" />
+              ) : (
+                <Plus className="h-5 w-5 text-blue-600" />
+              )}
+              {publishTab === "AD_UPLOAD"
+                ? "Upload Your Own Ad Video"
+                : "Publish New Case Study"}
+            </h2>
+            <div className="flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-xs">
+              <button
+                type="button"
+                onClick={() => setPublishTab("AD_UPLOAD")}
+                className={`rounded-lg px-2.5 py-1 font-semibold transition ${
+                  publishTab === "AD_UPLOAD"
+                    ? "bg-slate-950 text-white"
+                    : "text-slate-600 hover:text-slate-950"
+                }`}
               >
-                <option value="WEB_3D">3D Website</option>
-                <option value="WEB_2D">2D Commercial Website</option>
-                <option value="AD_VIDEO">Ad Video Generation</option>
-              </select>
-              <select
-                value={newDomain}
-                onChange={(e) => setNewDomain(e.target.value)}
-                className="rounded-xl border border-slate-300 bg-slate-50/70 px-3 py-2 text-xs text-slate-900"
+                Upload Ad Video
+              </button>
+              <button
+                type="button"
+                onClick={() => setPublishTab("CASE_STUDY")}
+                className={`rounded-lg px-2.5 py-1 font-semibold transition ${
+                  publishTab === "CASE_STUDY"
+                    ? "bg-slate-950 text-white"
+                    : "text-slate-600 hover:text-slate-950"
+                }`}
               >
-                {DOMAIN_LIST.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {d.shortLabel}
-                  </option>
-                ))}
-              </select>
+                3D / 2D Case Study
+              </button>
             </div>
-            <textarea
-              rows={2}
-              required
-              value={newGoal}
-              onChange={(e) => setNewGoal(e.target.value)}
-              placeholder="Commercial objective & conversion linkage"
-              className="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3.5 py-2 text-xs text-slate-900"
-            />
-            <div className="grid grid-cols-2 gap-3">
-              <input
-                type="text"
-                required
-                value={newKpiValue}
-                onChange={(e) => setNewKpiValue(e.target.value)}
-                placeholder="KPI Value (e.g. +38%)"
-                className="rounded-xl border border-slate-300 bg-slate-50/70 px-3 py-2 text-xs text-slate-900"
-              />
-              <input
-                type="text"
-                required
-                value={newKpiLabel}
-                onChange={(e) => setNewKpiLabel(e.target.value)}
-                placeholder="KPI Label"
-                className="rounded-xl border border-slate-300 bg-slate-50/70 px-3 py-2 text-xs text-slate-900"
-              />
-            </div>
+          </div>
 
-            {publishSuccess && (
-              <div className="flex items-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-xs text-emerald-800">
-                <CheckCircle2 className="h-4 w-4 shrink-0" />
-                <span>{publishSuccess}</span>
+          {publishTab === "AD_UPLOAD" ? (
+            <form onSubmit={handleUploadRealAd} className="space-y-3">
+              <p className="text-xs text-slate-600">
+                Upload an <code className="font-mono-code">.mp4 / .webm / .mov</code>{" "}
+                file from your computer or paste a hosted video URL to display your
+                own Ad live on <code className="font-mono-code">/</code> and{" "}
+                <code className="font-mono-code">/work</code>.
+              </p>
+              <input
+                type="text"
+                required
+                value={newTitle}
+                onChange={(e) => setNewTitle(e.target.value)}
+                placeholder="Ad Campaign Title (e.g. Solstice Villas · 30s Launch Film)"
+                className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900"
+              />
+              <input
+                type="text"
+                required
+                value={newTagline}
+                onChange={(e) => setNewTagline(e.target.value)}
+                placeholder="Short commercial subtitle"
+                className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900"
+              />
+              <div className="grid grid-cols-2 gap-3">
+                <select
+                  value={newDomain}
+                  onChange={(e) => setNewDomain(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-900"
+                >
+                  {DOMAIN_LIST.map((d) => (
+                    <option key={d.id} value={d.id}>
+                      {d.shortLabel}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  type="text"
+                  value={adDuration}
+                  onChange={(e) => setAdDuration(e.target.value)}
+                  placeholder="Duration (e.g. 0:30)"
+                  className="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-900"
+                />
               </div>
-            )}
 
-            <button
-              type="submit"
-              disabled={publishing}
-              className="w-full rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 py-2.5 text-xs font-bold text-white shadow-sm hover:opacity-95 disabled:opacity-60"
-            >
-              {publishing ? "Publishing..." : "Publish Case Study to /work"}
-            </button>
-          </form>
+              <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-3 space-y-2">
+                <label className="flex items-center gap-2 text-xs font-semibold text-slate-800">
+                  <Upload className="h-4 w-4 text-blue-600" />
+                  Select Video File (.mp4, .webm, .mov up to 80MB)
+                </label>
+                <input
+                  type="file"
+                  accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov"
+                  onChange={(e) => setAdFile(e.target.files?.[0] ?? null)}
+                  className="block w-full text-xs text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-950 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-blue-600"
+                />
+                <p className="text-[11px] text-slate-500 text-center">— OR —</p>
+                <input
+                  type="url"
+                  value={externalVideoUrl}
+                  onChange={(e) => setExternalVideoUrl(e.target.value)}
+                  placeholder="Paste direct MP4 / CDN video URL (https://...)"
+                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900"
+                />
+              </div>
+
+              <input
+                type="text"
+                value={adHook}
+                onChange={(e) => setAdHook(e.target.value)}
+                placeholder="Opening 3-second hook headline (optional)"
+                className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs text-slate-900"
+              />
+              <textarea
+                rows={2}
+                required
+                value={newGoal}
+                onChange={(e) => setNewGoal(e.target.value)}
+                placeholder="Commercial goal (e.g. Drive qualified D2C product bundle orders)"
+                className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs text-slate-900"
+              />
+              <div className="grid grid-cols-2 gap-3">
+                <input
+                  type="text"
+                  required
+                  value={newKpiValue}
+                  onChange={(e) => setNewKpiValue(e.target.value)}
+                  placeholder="KPI Value (e.g. 3.2x)"
+                  className="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-900"
+                />
+                <input
+                  type="text"
+                  required
+                  value={newKpiLabel}
+                  onChange={(e) => setNewKpiLabel(e.target.value)}
+                  placeholder="KPI Label"
+                  className="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-900"
+                />
+              </div>
+
+              {adError && (
+                <div className="flex items-center gap-2 rounded-xl border border-rose-300 bg-rose-50 p-3 text-xs text-rose-800">
+                  <AlertCircle className="h-4 w-4 shrink-0" />
+                  <span>{adError}</span>
+                </div>
+              )}
+
+              {publishSuccess && (
+                <div className="flex items-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-xs text-emerald-800">
+                  <CheckCircle2 className="h-4 w-4 shrink-0" />
+                  <span>{publishSuccess}</span>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={publishing}
+                className="w-full rounded-xl bg-slate-950 py-2.5 text-xs font-bold text-white transition hover:bg-blue-600 disabled:opacity-60"
+              >
+                {publishing ? "Uploading & Publishing..." : "Publish Real Ad to Website"}
+              </button>
+            </form>
+          ) : (
+            <form onSubmit={handleCreatePortfolio} className="space-y-3">
+              <input
+                type="text"
+                required
+                value={newTitle}
+                onChange={(e) => setNewTitle(e.target.value)}
+                placeholder="Project Title (e.g. Aether Audio · 3D Speaker)"
+                className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900"
+              />
+              <input
+                type="text"
+                required
+                value={newTagline}
+                onChange={(e) => setNewTagline(e.target.value)}
+                placeholder="One-line commercial tagline"
+                className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900"
+              />
+              <div className="grid grid-cols-2 gap-3">
+                <select
+                  value={newService}
+                  onChange={(e) =>
+                    setNewService(e.target.value as "WEB_3D" | "WEB_2D" | "AD_VIDEO")
+                  }
+                  className="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-900"
+                >
+                  <option value="WEB_3D">3D Website</option>
+                  <option value="WEB_2D">2D Commercial Website</option>
+                  <option value="AD_VIDEO">Ad Video Generation</option>
+                </select>
+                <select
+                  value={newDomain}
+                  onChange={(e) => setNewDomain(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-900"
+                >
+                  {DOMAIN_LIST.map((d) => (
+                    <option key={d.id} value={d.id}>
+                      {d.shortLabel}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <textarea
+                rows={2}
+                required
+                value={newGoal}
+                onChange={(e) => setNewGoal(e.target.value)}
+                placeholder="Commercial objective & conversion linkage"
+                className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs text-slate-900"
+              />
+              <div className="grid grid-cols-2 gap-3">
+                <input
+                  type="text"
+                  required
+                  value={newKpiValue}
+                  onChange={(e) => setNewKpiValue(e.target.value)}
+                  placeholder="KPI Value (e.g. +38%)"
+                  className="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-900"
+                />
+                <input
+                  type="text"
+                  required
+                  value={newKpiLabel}
+                  onChange={(e) => setNewKpiLabel(e.target.value)}
+                  placeholder="KPI Label"
+                  className="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-900"
+                />
+              </div>
+
+              {publishSuccess && (
+                <div className="flex items-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-xs text-emerald-800">
+                  <CheckCircle2 className="h-4 w-4 shrink-0" />
+                  <span>{publishSuccess}</span>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={publishing}
+                className="w-full rounded-xl bg-slate-950 py-2.5 text-xs font-bold text-white transition hover:bg-blue-600 disabled:opacity-60"
+              >
+                {publishing ? "Publishing..." : "Publish Case Study to /work"}
+              </button>
+            </form>
+          )}
         </section>
       </div>
     </div>

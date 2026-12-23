@@ -1,16 +1,35 @@
 import type { Metadata } from "next";
+import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Yuvanika Studio — 3D Website Development & Realistic Cinematic Ad Generation",
+  title: "Yuvanika Studio — Creative, Digital & Technology Agency",
   description:
-    "Interactive 3D website development and realistic cinematic 3D/AI Ad Video generation wired directly to measurable commercial conversion across every industry.",
+    "Full-service Creative, Digital and Technology agency serving India and international brands across Website Design & Development, 3D & Interactive Experiences, AI Video Production, Branding, and AI Automation.",
   openGraph: {
-    title: "Yuvanika Studio — 3D Websites & Realistic Cinematic Ad Films",
+    title: "Yuvanika Studio — Creative, Digital & Technology Agency",
     description:
-      "Experience our live interactive 3D web stages and real-time cinematic ad films built for brands across all domains.",
+      "Website Design & Development, 3D & Interactive Experiences, AI Video & Creative Production, Branding & Digital Design, and AI Solutions & Automation.",
     type: "website",
   },
 };
@@ -21,10 +40,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-950 overflow-x-hidden selection:bg-blue-100 selection:text-blue-950">
+    <html
+      lang="en"
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-950 overflow-x-hidden selection:bg-indigo-100 selection:text-indigo-950">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-slate-950 focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
         <Navbar />
-        <main className="flex-1 min-w-0">{children}</main>
+        <main id="main-content" className="flex-1 min-w-0">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

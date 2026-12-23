@@ -70,13 +70,20 @@ export function PortfolioPreviewRenderer({
     beats?: string[];
   }) || {};
 
+  const videoUrl =
+    typeof config.videoUrl === "string" && config.videoUrl.trim().length > 0
+      ? config.videoUrl
+      : undefined;
+
   return (
     <SampleAdVideoPlayer
       title={title}
+      domain={domain}
       primaryColor={primaryColor}
       secondaryColor={secondaryColor}
       duration={videoReel.duration ?? "0:30"}
       hook={videoReel.hook ?? preset.adHookLine}
+      videoUrl={videoUrl}
       beats={
         Array.isArray(videoReel.beats) && videoReel.beats.length > 0
           ? videoReel.beats

@@ -206,69 +206,71 @@ export function Sample3DConfigurator({
   const activeColor = selectedFinish.color ?? primaryColor;
 
   return (
-    <div className="rounded-2xl border border-indigo-200/80 bg-white shadow-lg shadow-indigo-500/5 overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-100 bg-gradient-to-r from-violet-50/70 via-white to-amber-50/70 px-4 py-3">
-        <div>
-          <span className="font-mono-code text-[10px] uppercase tracking-widest text-violet-700 font-semibold">
-            3D Website Sample · Drag, Explode & Inspect
-          </span>
-          <h4 className="text-sm font-semibold text-slate-900">{title}</h4>
+    <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+      <div>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3">
+          <div>
+            <span className="font-mono-code text-[10px] uppercase tracking-widest text-blue-700 font-semibold">
+              3D Website Sample · Drag, Explode &amp; Inspect
+            </span>
+            <h4 className="text-sm font-semibold text-slate-950">{title}</h4>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {FINISH_PRESETS.map((finish, idx) => (
+              <button
+                key={finish.id}
+                type="button"
+                onClick={() => setFinishIdx(idx)}
+                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                  finishIdx === idx
+                    ? "bg-slate-950 text-white"
+                    : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
+                }`}
+              >
+                {finish.label}
+              </button>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-wrap items-center gap-1.5">
-          {FINISH_PRESETS.map((finish, idx) => (
-            <button
-              key={finish.id}
-              type="button"
-              onClick={() => setFinishIdx(idx)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-                finishIdx === idx
-                  ? "bg-indigo-600 text-white shadow-xs"
-                  : "bg-indigo-50 text-slate-700 hover:bg-indigo-100"
-              }`}
-            >
-              {finish.label}
-            </button>
-          ))}
-        </div>
-      </div>
 
-      {/* Camera & Exploded Controls Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-50 bg-white px-4 py-2 text-[11px]">
-        <div className="flex items-center gap-1.5">
-          <Camera className="h-3.5 w-3.5 text-indigo-600" />
-          {(["overview", "macro", "angle"] as CamView[]).map((v) => (
-            <button
-              key={v}
-              type="button"
-              onClick={() => setCamView(v)}
-              className={`rounded-md px-2 py-0.5 font-mono-code uppercase transition ${
-                camView === v
-                  ? "bg-violet-100 text-violet-900 font-semibold"
-                  : "text-slate-600 hover:bg-slate-100"
-              }`}
-            >
-              {v}
-            </button>
-          ))}
+        {/* Camera & Exploded Controls Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-white px-4 py-2 text-[11px]">
+          <div className="flex items-center gap-1.5">
+            <Camera className="h-3.5 w-3.5 text-blue-600" />
+            {(["overview", "macro", "angle"] as CamView[]).map((v) => (
+              <button
+                key={v}
+                type="button"
+                onClick={() => setCamView(v)}
+                className={`rounded-md px-2 py-0.5 font-mono-code uppercase transition ${
+                  camView === v
+                    ? "bg-slate-950 text-white font-semibold"
+                    : "text-slate-600 hover:bg-slate-100"
+                }`}
+              >
+                {v}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => setExploded((e) => !e)}
+            className={`inline-flex items-center gap-1 rounded-md px-2.5 py-0.5 font-semibold transition ${
+              exploded
+                ? "bg-blue-600 text-white"
+                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+            }`}
+          >
+            <Layers className="h-3 w-3" />
+            {exploded ? "Assembled View" : "Explode Parts"}
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => setExploded((e) => !e)}
-          className={`inline-flex items-center gap-1 rounded-md px-2.5 py-0.5 font-semibold transition ${
-            exploded
-              ? "bg-fuchsia-600 text-white"
-              : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-          }`}
-        >
-          <Layers className="h-3 w-3" />
-          {exploded ? "Assembled View" : "Explode Parts"}
-        </button>
       </div>
 
       <div
-        className="relative h-72 w-full"
+        className="relative flex-1 min-h-[290px] w-full"
         style={{
-          background: `radial-gradient(circle at 30% 25%, ${activeColor}22, transparent 55%), linear-gradient(180deg, #FFFFFF 0%, #EEF2FF 100%)`,
+          background: `radial-gradient(circle at 30% 25%, ${activeColor}1A, transparent 55%), linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%)`,
         }}
       >
         <WebGLGuard

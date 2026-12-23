@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Box, Layout, Video, TrendingUp } from "lucide-react";
 import { DOMAIN_AESTHETICS, type DomainId } from "@/lib/aesthetics";
+import { ButtonLink } from "@/components/ui/Button";
 
 export interface PortfolioCardData {
   id: string;
@@ -20,19 +21,19 @@ function getServiceBadge(serviceType: string) {
       return {
         label: "3D Website",
         icon: Box,
-        classes: "border-violet-200 bg-violet-100 text-violet-800",
+        classes: "border-blue-200 bg-blue-50 text-blue-800",
       };
     case "WEB_2D":
       return {
         label: "2D Commercial",
         icon: Layout,
-        classes: "border-cyan-200 bg-cyan-100 text-cyan-800",
+        classes: "border-cyan-200 bg-cyan-50 text-cyan-800",
       };
     default:
       return {
-        label: "Ad Video",
+        label: "Cinematic Ad",
         icon: Video,
-        classes: "border-orange-200 bg-orange-100 text-orange-800",
+        classes: "border-orange-200 bg-orange-50 text-orange-800",
       };
   }
 }
@@ -60,7 +61,7 @@ export function PortfolioCard({ item }: { item: PortfolioCardData }) {
   }
 
   return (
-    <article className="group flex flex-col justify-between rounded-2xl border border-indigo-100 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-xl hover:shadow-violet-500/10">
+    <article className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md">
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span
@@ -77,21 +78,15 @@ export function PortfolioCard({ item }: { item: PortfolioCardData }) {
           </span>
         </div>
 
-        <h3 className="mt-4 font-display text-xl font-bold text-slate-950 group-hover:text-violet-700 transition-colors">
+        <h3 className="mt-4 font-display text-xl font-bold text-slate-950 group-hover:text-blue-700 transition-colors">
           {item.title}
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">
           {item.tagline}
         </p>
 
-        <div
-          className="mt-4 rounded-xl border p-3"
-          style={{
-            borderColor: `${preset.primaryColor}30`,
-            backgroundColor: preset.surfaceTint,
-          }}
-        >
-          <p className="font-mono-code text-[10px] font-semibold uppercase tracking-widest text-slate-700">
+        <div className="mt-4 rounded-xl border border-slate-200/80 bg-slate-50 p-3">
+          <p className="font-mono-code text-[10px] font-semibold uppercase tracking-widest text-slate-500">
             Commercial Outcome
           </p>
           <p className="mt-1 text-xs text-slate-700 line-clamp-2">
@@ -124,16 +119,18 @@ export function PortfolioCard({ item }: { item: PortfolioCardData }) {
         </div>
 
         <div className="flex items-center justify-between gap-2">
-          <Link
+          <ButtonLink
             href={`/work/${item.slug}`}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-indigo-900 transition hover:bg-indigo-600 hover:text-white"
+            variant="dark"
+            size="sm"
+            className="rounded-xl"
           >
-            Inspect Live Demo
+            <span>Inspect Live Demo</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
+          </ButtonLink>
           <Link
             href={`/estimate?domain=${item.domain}&service=${item.serviceType}`}
-            className="text-xs font-semibold text-fuchsia-700 hover:text-fuchsia-600"
+            className="text-xs font-semibold text-blue-700 hover:text-blue-900"
           >
             Clone Scope →
           </Link>
