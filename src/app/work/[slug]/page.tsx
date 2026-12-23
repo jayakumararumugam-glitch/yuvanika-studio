@@ -52,17 +52,22 @@ export default async function CaseStudyDetailPage({
       </Link>
 
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between mb-8">
-        <div className="max-w-2xl">
-          <span
-            className="font-mono-code text-xs font-semibold uppercase tracking-widest"
-            style={{ color: preset.primaryColor }}
-          >
-            {item.serviceType.replace("_", " ")} · {preset.label}
-          </span>
-          <h1 className="mt-2 font-display text-3xl font-bold text-slate-950 sm:text-4xl">
+        <div className="max-w-2xl space-y-2">
+          <div className="flex items-center gap-2">
+            <span
+              className="font-mono-code text-xs font-semibold uppercase tracking-widest"
+              style={{ color: preset.primaryColor }}
+            >
+              {item.serviceType.replace("_", " ")} · {preset.label}
+            </span>
+            <span className="rounded-full bg-blue-50 border border-blue-200 px-2.5 py-0.5 text-[10px] font-mono-code font-bold text-blue-900">
+              Studio Concept Showcase
+            </span>
+          </div>
+          <h1 className="font-display text-3xl font-bold text-slate-950 sm:text-4xl">
             {item.title}
           </h1>
-          <p className="mt-3 text-base text-slate-600">{item.tagline}</p>
+          <p className="text-base text-slate-600">{item.tagline}</p>
         </div>
 
         <Link

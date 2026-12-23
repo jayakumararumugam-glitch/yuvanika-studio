@@ -243,6 +243,78 @@ async function main() {
       }),
       featured: false,
     },
+    {
+      slug: "lumina-brand-system",
+      title: "Lumina Health · Visual Identity & Design System",
+      tagline: "Comprehensive clinical brand guidelines, typography system, and patient portal UI kits.",
+      serviceType: "BRANDING",
+      domain: "TECH",
+      aestheticPreset: "SAAS",
+      commercialGoal:
+        "Establish elite institutional trust for a telehealth platform across patient mobile apps and investor pitch decks.",
+      deliverables: JSON.stringify([
+        "Vector logo mark & responsive lockups",
+        "Accessible clinical color palette & typography hierarchy",
+        "Figma design system UI kit with 80+ components",
+        "Brand style guide documentation",
+      ]),
+      metricsJson: JSON.stringify({
+        primaryKpi: "99.4%",
+        primaryLabel: "Accessibility WCAG AAA Score",
+        secondaryKpi: "3x",
+        secondaryLabel: "Design-to-Dev Velocity",
+      }),
+      sceneConfigJson: JSON.stringify({
+        shape: "sphere",
+        primaryColor: "#3B82F6",
+        secondaryColor: "#93C5FD",
+        accentColor: "#1D4ED8",
+        uiPreview: {
+          headline: "Human-Centric Clinical Trust",
+          statA: "WCAG AAA Compliant",
+          statB: "Complete Figma Kit",
+          cta: "Download Brand Deck",
+        },
+      }),
+      featured: true,
+    },
+    {
+      slug: "nexus-ai-support-agent",
+      title: "OmniFlow · Autonomous AI Support & Routing Agent",
+      tagline: "Custom RAG-powered support assistant resolving 74% of tier-1 customer inquiries instantly.",
+      serviceType: "AI_AUTOMATION",
+      domain: "SAAS",
+      aestheticPreset: "SAAS",
+      commercialGoal:
+        "Reduce support queue backlog and provide instantaneous multilingual technical troubleshooting for global SaaS users.",
+      deliverables: JSON.stringify([
+        "Custom vector database knowledge base ingestion",
+        "Context-aware LLM routing agent with human handover",
+        "Embeddable chat widget with markdown & code support",
+        "Analytics dashboard tracking resolution satisfaction",
+      ]),
+      metricsJson: JSON.stringify({
+        primaryKpi: "74%",
+        primaryLabel: "Tier-1 Auto-Resolution Rate",
+        secondaryKpi: "< 1.2s",
+        secondaryLabel: "Average Response Latency",
+        tertiaryKpi: "4.9/5",
+        tertiaryLabel: "User Satisfaction Score",
+      }),
+      sceneConfigJson: JSON.stringify({
+        shape: "torusCluster",
+        primaryColor: "#8B5CF6",
+        secondaryColor: "#C4B5FD",
+        accentColor: "#6D28D9",
+        uiPreview: {
+          headline: "Instantaneous AI Technical Resolution",
+          statA: "74% Deflection",
+          statB: "24/7 Multilingual",
+          cta: "Test AI Assistant",
+        },
+      }),
+      featured: true,
+    },
   ];
 
   for (const item of portfolioItems) {

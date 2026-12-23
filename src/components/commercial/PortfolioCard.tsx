@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Box, Layout, Video, TrendingUp } from "lucide-react";
+import { ArrowUpRight, Box, Layout, Video, Palette, Cpu, TrendingUp } from "lucide-react";
 import { DOMAIN_AESTHETICS, type DomainId } from "@/lib/aesthetics";
 import { ButtonLink } from "@/components/ui/Button";
 
@@ -19,21 +19,39 @@ function getServiceBadge(serviceType: string) {
   switch (serviceType) {
     case "WEB_3D":
       return {
-        label: "3D Website",
+        label: "3D Experience",
         icon: Box,
         classes: "border-blue-200 bg-blue-50 text-blue-800",
       };
     case "WEB_2D":
       return {
-        label: "2D Commercial",
+        label: "Website",
         icon: Layout,
-        classes: "border-cyan-200 bg-cyan-50 text-cyan-800",
+        classes: "border-indigo-200 bg-indigo-50 text-indigo-800",
+      };
+    case "AD_VIDEO":
+      return {
+        label: "Video Production",
+        icon: Video,
+        classes: "border-orange-200 bg-orange-50 text-orange-800",
+      };
+    case "BRANDING":
+      return {
+        label: "Branding",
+        icon: Palette,
+        classes: "border-fuchsia-200 bg-fuchsia-50 text-fuchsia-800",
+      };
+    case "AI_AUTOMATION":
+      return {
+        label: "AI Solutions",
+        icon: Cpu,
+        classes: "border-emerald-200 bg-emerald-50 text-emerald-800",
       };
     default:
       return {
-        label: "Cinematic Ad",
-        icon: Video,
-        classes: "border-orange-200 bg-orange-50 text-orange-800",
+        label: "Website",
+        icon: Layout,
+        classes: "border-slate-200 bg-slate-50 text-slate-800",
       };
   }
 }
@@ -63,22 +81,19 @@ export function PortfolioCard({ item }: { item: PortfolioCardData }) {
   return (
     <article className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md">
       <div>
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-mono-code font-semibold uppercase tracking-wider ${badge.classes}`}
           >
             <Icon className="h-3 w-3" />
             {badge.label}
           </span>
-          <span
-            className="font-mono-code text-[11px] font-semibold"
-            style={{ color: preset.primaryColor }}
-          >
-            {preset.shortLabel}
+          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-mono-code font-medium text-slate-600">
+            Studio Concept Showcase
           </span>
         </div>
 
-        <h3 className="mt-4 font-display text-xl font-bold text-slate-950 group-hover:text-blue-700 transition-colors">
+        <h3 className="font-display text-xl font-bold text-slate-950 group-hover:text-blue-700 transition-colors">
           {item.title}
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -125,7 +140,7 @@ export function PortfolioCard({ item }: { item: PortfolioCardData }) {
             size="sm"
             className="rounded-xl"
           >
-            <span>Inspect Live Demo</span>
+            <span>View Project</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </ButtonLink>
           <Link
@@ -139,3 +154,4 @@ export function PortfolioCard({ item }: { item: PortfolioCardData }) {
     </article>
   );
 }
+

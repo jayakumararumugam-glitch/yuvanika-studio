@@ -8,6 +8,7 @@ import {
   SectionHeading,
   type FaqItem,
 } from "@/components/ui";
+import { ContactFormClient } from "@/components/commercial/ContactFormClient";
 
 export const metadata: Metadata = {
   title: "Contact — Yuvanika Studio",
@@ -45,6 +46,11 @@ export default function ContactPage() {
           description="Whether you are launching a flagship website, interactive 3D showcase, AI commercial film, brand system, or automation workflow, start with a structured brief."
         />
       </div>
+      {/* Interactive Contact & Project Brief Form with WhatsApp Option */}
+      <div id="brief-form">
+        <ContactFormClient />
+      </div>
+
 
       <div className="grid gap-6 md:grid-cols-3">
         <div className="sleek-card rounded-2xl p-6 flex flex-col justify-between gap-6">

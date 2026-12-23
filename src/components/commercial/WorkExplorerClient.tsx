@@ -46,7 +46,13 @@ export function WorkExplorerClient({
 
   const filtered = items.filter((item) => {
     const matchService =
-      serviceFilter === "ALL" || item.serviceType === serviceFilter;
+      serviceFilter === "ALL" ||
+      (serviceFilter === "WEB" && (item.serviceType === "WEB_2D" || item.serviceType === "website-design")) ||
+      (serviceFilter === "3D" && (item.serviceType === "WEB_3D" || item.serviceType === "3d-interactive")) ||
+      (serviceFilter === "VIDEO" && (item.serviceType === "AD_VIDEO" || item.serviceType === "ai-video")) ||
+      (serviceFilter === "BRANDING" && (item.serviceType === "BRANDING" || item.serviceType === "branding-design")) ||
+      (serviceFilter === "AI" && (item.serviceType === "AI_AUTOMATION" || item.serviceType === "ai-automation")) ||
+      item.serviceType === serviceFilter;
     const matchDomain = domainFilter === "ALL" || item.domain === domainFilter;
     return matchService && matchDomain;
   });
@@ -150,10 +156,12 @@ export function WorkExplorerClient({
               Offering:
             </span>
             {[
-              { id: "ALL", label: "All Samples" },
-              { id: "WEB_3D", label: "3D Websites" },
-              { id: "AD_VIDEO", label: "Cinematic Ad Films" },
-              { id: "WEB_2D", label: "2D Commercial Sites" },
+              { id: "ALL", label: "All Projects" },
+              { id: "WEB", label: "Websites" },
+              { id: "3D", label: "3D Experiences" },
+              { id: "VIDEO", label: "Video Production" },
+              { id: "BRANDING", label: "Branding" },
+              { id: "AI", label: "AI Solutions" },
             ].map((tab) => (
               <button
                 key={tab.id}
