@@ -3,23 +3,23 @@ import { Globe2, Lock, Sparkles, Share2 } from "lucide-react";
 
 const FOOTER_SERVICES = [
   {
-    href: "/offerings?service=website-design",
+    href: "/services/website-design",
     label: "Website Design & Development",
   },
   {
-    href: "/offerings?service=3d-interactive",
+    href: "/services/3d-interactive",
     label: "3D & Interactive Experiences",
   },
   {
-    href: "/offerings?service=ai-video",
+    href: "/services/ai-video",
     label: "AI Video & Creative Production",
   },
   {
-    href: "/offerings?service=branding-design",
+    href: "/services/branding-design",
     label: "Branding & Digital Design",
   },
   {
-    href: "/offerings?service=ai-automation",
+    href: "/services/ai-automation",
     label: "AI Solutions & Automation",
   },
 ];

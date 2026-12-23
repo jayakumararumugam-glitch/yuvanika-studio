@@ -11,8 +11,12 @@ import { Mini3DOrnament } from "@/components/three/Mini3DOrnament";
 
 const TRACK_ORDER: OfferingTrackId[] = ["WEB_3D", "AD_VIDEO", "BUNDLE"];
 
-export function OfferingsClient() {
-  const [activeTrack, setActiveTrack] = useState<OfferingTrackId>("WEB_3D");
+interface OfferingsClientProps {
+  initialTrack?: OfferingTrackId;
+}
+
+export function OfferingsClient({ initialTrack = "WEB_3D" }: OfferingsClientProps) {
+  const [activeTrack, setActiveTrack] = useState<OfferingTrackId>(initialTrack);
   const track = OFFERING_TRACKS[activeTrack];
 
   return (

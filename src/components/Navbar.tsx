@@ -20,31 +20,31 @@ import { ButtonLink } from "@/components/ui/Button";
 
 export const PRIMARY_SERVICES = [
   {
-    href: "/offerings?service=website-design",
+    href: "/services/website-design",
     label: "Website Design & Development",
     description: "High-converting marketing sites, SaaS platforms & web apps",
     icon: Globe,
   },
   {
-    href: "/offerings?service=3d-interactive",
+    href: "/services/3d-interactive",
     label: "3D & Interactive Experiences",
     description: "WebGL product configurators, spatial stages & interactive demos",
     icon: Box,
   },
   {
-    href: "/offerings?service=ai-video",
+    href: "/services/ai-video",
     label: "AI Video & Creative Production",
     description: "Photoreal commercial ad films & multi-aspect campaign suites",
     icon: Video,
   },
   {
-    href: "/offerings?service=branding-design",
+    href: "/services/branding-design",
     label: "Branding & Digital Design",
     description: "Visual identity systems, design languages & digital guidelines",
     icon: Palette,
   },
   {
-    href: "/offerings?service=ai-automation",
+    href: "/services/ai-automation",
     label: "AI Solutions & Automation",
     description: "Custom AI workflows, assistants & intelligent business systems",
     icon: Cpu,
