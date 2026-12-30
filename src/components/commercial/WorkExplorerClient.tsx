@@ -153,15 +153,15 @@ export function WorkExplorerClient({
         <div className="flex flex-col gap-4 rounded-2xl border border-indigo-100 bg-white/90 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="mr-2 font-mono-code text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Offering:
+              Filter By:
             </span>
             {[
-              { id: "ALL", label: "All Projects" },
-              { id: "WEB", label: "Websites" },
+              { id: "ALL", label: "All Work" },
+              { id: "BRANDING", label: "Branding & Creative" },
+              { id: "WEB", label: "Web & Digital" },
+              { id: "AI", label: "AI & Technology" },
+              { id: "VIDEO", label: "Video & Content" },
               { id: "3D", label: "3D Experiences" },
-              { id: "VIDEO", label: "Video Production" },
-              { id: "BRANDING", label: "Branding" },
-              { id: "AI", label: "AI Solutions" },
             ].map((tab) => (
               <button
                 key={tab.id}

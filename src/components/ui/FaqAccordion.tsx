@@ -32,7 +32,7 @@ export function FaqAccordion({
   };
 
   return (
-    <div className={`divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white ${className}`}>
+    <div className={`divide-y divide-[var(--border-subtle)] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] ${className}`}>
       {items.map((item, idx) => {
         const isOpen = openIndices.includes(idx);
         const buttonId = `${baseId}-btn-${idx}`;
@@ -48,13 +48,13 @@ export function FaqAccordion({
               onClick={() => toggle(idx)}
               className="flex w-full items-center justify-between gap-4 text-left"
             >
-              <span className="font-display text-base font-semibold text-slate-950">
+              <span className="font-display text-base font-semibold text-[var(--text-primary)]">
                 {item.question}
               </span>
               <ChevronDown
                 aria-hidden="true"
-                className={`h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 ${
-                  isOpen ? "rotate-180 text-blue-600" : ""
+                className={`h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200 ${
+                  isOpen ? "rotate-180 text-[var(--brand-accent)]" : ""
                 }`}
               />
             </button>
@@ -63,7 +63,7 @@ export function FaqAccordion({
                 id={panelId}
                 role="region"
                 aria-labelledby={buttonId}
-                className="mt-2.5 pr-6 text-sm leading-relaxed text-slate-600"
+                className="mt-2.5 pr-6 text-sm leading-relaxed text-[var(--text-secondary)]"
               >
                 {item.answer}
               </div>

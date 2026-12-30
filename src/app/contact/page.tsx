@@ -18,19 +18,24 @@ export const metadata: Metadata = {
 
 const CONTACT_FAQS: FaqItem[] = [
   {
-    question: "What is the fastest way to request a proposal?",
-    answer:
-      "Use our interactive Scope Builder to select your required services, tier, and preferred discovery call slot. You receive an instant brief reference code upon submission.",
+    question: "What types of projects do you undertake?",
+    answer: "We undertake high-performance web platforms, 3D WebGL experiences, AI commercial video production, brand identity systems, and custom AI automation workflows.",
   },
   {
-    question: "Do you work with international timezones?",
-    answer:
-      "Yes. Our discovery booking flow supports IST (UTC+5:30), GMT (UTC+0), EST (UTC-5), and PST (UTC-8) for teams in India and globally.",
+    question: "Can clients engage individual divisions?",
+    answer: "Yes. Clients can engage Yuvanika Creative, Yuvanika Digital, or Yuvanika Intelligence independently or as an integrated multidisciplinary team.",
   },
   {
-    question: "Where do existing clients review deliverables?",
-    answer:
-      "Existing clients can access active project milestones and submit revision feedback directly inside the Client Portal using their project code.",
+    question: "Do you work with businesses outside Bengaluru?",
+    answer: "Yes. While our headquarters are in Bengaluru, India, we partner with founders and enterprises across India and internationally (US, UK, UAE, Singapore).",
+  },
+  {
+    question: "How does the project process work?",
+    answer: "Every project follows our four-stage process: Discover, Strategise, Create, and Deliver, with real-time milestone tracking through our Client Portal.",
+  },
+  {
+    question: "How can someone request an estimate?",
+    answer: "You can use our interactive Scope Builder to configure project tiers and deliverables instantly, or submit your brief through our contact form.",
   },
 ];
 
@@ -42,8 +47,8 @@ export default function ContactPage() {
         <SectionHeading
           as="h1"
           eyebrow="Contact Yuvanika Studio"
-          title="Start a Conversation Around Your Next Digital Launch"
-          description="Whether you are launching a flagship website, interactive 3D showcase, AI commercial film, brand system, or automation workflow, start with a structured brief."
+          title="Good Things Start With a Conversation."
+          description="Have a project, an idea or a business challenge? Tell us what you're thinking. Let's explore how we can bring it to life."
         />
       </div>
       {/* Interactive Contact & Project Brief Form with WhatsApp Option */}

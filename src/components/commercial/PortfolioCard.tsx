@@ -79,54 +79,54 @@ export function PortfolioCard({ item }: { item: PortfolioCardData }) {
   }
 
   return (
-    <article className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md">
+    <article className="group flex h-full flex-col justify-between sleek-card rounded-2xl p-6 transition hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-md">
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-mono-code font-semibold uppercase tracking-wider ${badge.classes}`}
+            className={`inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1 text-[11px] font-mono-code font-semibold uppercase tracking-wider text-[var(--text-primary)]`}
           >
-            <Icon className="h-3 w-3" />
+            <Icon className="h-3 w-3 text-[var(--brand-accent)]" />
             {badge.label}
           </span>
-          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-mono-code font-medium text-slate-600">
+          <span className="rounded-full bg-[var(--bg-subtle)] px-2 py-0.5 text-[10px] font-mono-code font-medium text-[var(--text-muted)]">
             Studio Concept Showcase
           </span>
         </div>
 
-        <h3 className="font-display text-xl font-bold text-slate-950 group-hover:text-blue-700 transition-colors">
+        <h3 className="font-display text-xl font-bold text-[var(--text-primary)] group-hover:text-[var(--brand-accent)] transition-colors">
           {item.title}
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+        <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
           {item.tagline}
         </p>
 
-        <div className="mt-4 rounded-xl border border-slate-200/80 bg-slate-50 p-3">
-          <p className="font-mono-code text-[10px] font-semibold uppercase tracking-widest text-slate-500">
+        <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3">
+          <p className="font-mono-code text-[10px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
             Commercial Outcome
           </p>
-          <p className="mt-1 text-xs text-slate-700 line-clamp-2">
+          <p className="mt-1 text-xs text-[var(--text-secondary)] line-clamp-2">
             {item.commercialGoal}
           </p>
         </div>
       </div>
 
-      <div className="mt-6 pt-4 border-t border-slate-100">
+      <div className="mt-6 pt-4 border-t border-[var(--border-subtle)]">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <p className="font-display text-lg font-bold text-slate-950 flex items-center gap-1.5">
-              <TrendingUp className="h-4 w-4 text-emerald-600" />
+            <p className="font-display text-lg font-bold text-[var(--text-primary)] flex items-center gap-1.5">
+              <TrendingUp className="h-4 w-4 text-[var(--brand-accent)]" />
               {metrics.primaryKpi ?? preset.kpiValue}
             </p>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-[var(--text-muted)]">
               {metrics.primaryLabel ?? preset.kpiLabel}
             </p>
           </div>
           {metrics.secondaryKpi && (
             <div className="text-right">
-              <p className="font-display text-base font-semibold text-slate-800">
+              <p className="font-display text-base font-semibold text-[var(--text-primary)]">
                 {metrics.secondaryKpi}
               </p>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-[var(--text-muted)]">
                 {metrics.secondaryLabel}
               </p>
             </div>
@@ -145,7 +145,7 @@ export function PortfolioCard({ item }: { item: PortfolioCardData }) {
           </ButtonLink>
           <Link
             href={`/estimate?domain=${item.domain}&service=${item.serviceType}`}
-            className="text-xs font-semibold text-blue-700 hover:text-blue-900"
+            className="text-xs font-semibold text-[var(--brand-accent)] hover:underline"
           >
             Clone Scope →
           </Link>

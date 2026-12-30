@@ -27,7 +27,7 @@ export function CtaBanner({
   return (
     <section
       className={[
-        "rounded-3xl border border-slate-800 bg-slate-950 p-7 sm:p-10 text-white shadow-xl shadow-slate-950/15",
+        "rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 sm:p-10 text-[var(--text-primary)] shadow-xl shadow-black/5 transition-colors duration-250",
         className,
       ]
         .filter(Boolean)
@@ -36,14 +36,14 @@ export function CtaBanner({
       <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
         <div className="max-w-2xl space-y-2">
           {eyebrow && (
-            <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.2em] text-blue-400">
+            <p className="font-mono-code text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--brand-accent)]">
               {eyebrow}
             </p>
           )}
-          <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
             {title}
           </h2>
-          <p className="text-sm sm:text-base leading-relaxed text-slate-300">
+          <p className="text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
             {description}
           </p>
         </div>
@@ -58,7 +58,6 @@ export function CtaBanner({
               href={secondaryCta.href}
               variant="secondary"
               size="lg"
-              className="border-white/20 bg-white/10 text-white hover:bg-white/20 hover:border-white/30"
             >
               {secondaryCta.label}
             </ButtonLink>

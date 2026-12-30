@@ -7,21 +7,14 @@ import {
   Cpu,
   Film,
   Globe,
-  Globe2,
   Layers,
   Palette,
-  Sliders,
   Sparkles,
   Target,
   Video,
   Workflow,
 } from "lucide-react";
 import { prisma } from "@/lib/db";
-import {
-  SERVICE_CATALOG,
-  formatCurrency,
-  formatINR,
-} from "@/lib/pricing/calculator";
 import { StudioShowreelSection } from "@/components/commercial/StudioShowreelSection";
 import { PortfolioCard } from "@/components/commercial/PortfolioCard";
 import {
@@ -34,366 +27,105 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const CAPABILITIES_OVERVIEW = [
-  {
-    number: "01",
-    title: "Website Design & Development",
-    summary: "Conversion-focused marketing sites, Next.js web apps & editorial platforms.",
-    icon: Globe,
+export const metadata = {
+  title: "Yuvanika Studio — We Make Brands Impossible to Ignore",
+  description:
+    "We bring creativity, digital experiences and intelligent technology together to help ambitious businesses stand out, connect with audiences and grow.",
+  openGraph: {
+    title: "Yuvanika Studio — We Make Brands Impossible to Ignore",
+    description:
+      "Creative, Digital and Technology agency specializing in 3D WebGL web platforms, AI ad film production, brand identity systems, and intelligent workflow automation.",
+    type: "website",
   },
-  {
-    number: "02",
-    title: "3D & Interactive Experiences",
-    summary: "Real-time WebGL product configurators & spatial showcases with mobile fallbacks.",
-    icon: Box,
-  },
-  {
-    number: "03",
-    title: "AI Video & Creative Production",
-    summary: "Photoreal reveal films & multi-aspect commercial campaign cutdowns.",
-    icon: Video,
-  },
-  {
-    number: "04",
-    title: "Branding & Digital Design",
-    summary: "Cohesive visual identities, typography systems & UI component languages.",
-    icon: Palette,
-  },
-  {
-    number: "05",
-    title: "AI Solutions & Automation",
-    summary: "Practical AI workflows, intelligent assistants & automated operations.",
-    icon: Cpu,
-  },
-];
+};
 
-const SERVICE_CARDS = [
+const BUSINESS_DIVISIONS_HOMEPAGE = [
   {
-    id: "website-design",
-    number: "01",
-    title: "Website Design & Development",
+    id: "creative",
+    division: "Yuvanika Creative",
+    badge: "Creative Studio",
+    tagline: "Branding, visual identity, creative campaigns, content & video production.",
     description:
-      "Fast, responsive websites and web applications engineered for clarity, search visibility, and measurable conversion.",
+      "We design authoritative brand systems and cinematic commercial content that establish immediate distinction and forge deep emotional connections with target audiences.",
     highlights: [
-      "Custom UI/UX architecture & responsive Next.js builds",
-      "SEO-ready semantic markup & Core Web Vitals tuning",
-      "CMS, analytics & lead-capture workflow integrations",
-    ],
-    href: "/offerings?service=website-design",
-    accentBg: "bg-blue-50 border-blue-100",
-    accentText: "text-blue-700",
-    badge: "Web Engineering",
-    icon: Globe,
-    visualType: "web" as const,
-  },
-  {
-    id: "3d-interactive",
-    number: "02",
-    title: "3D & Interactive Experiences",
-    description:
-      "Interactive WebGL product stages, exploded engineering views, and custom configurators that bring products to life in the browser.",
-    highlights: [
-      "Real-time Three.js / React Three Fiber product scenes",
-      "Material, finish & hotspot inspection tied to CTAs",
-      "Adaptive DPR scaling with clean 2D mobile fallbacks",
-    ],
-    href: "/offerings?service=3d-interactive",
-    accentBg: "bg-indigo-50 border-indigo-100",
-    accentText: "text-indigo-700",
-    badge: "Spatial & WebGL",
-    icon: Box,
-    visualType: "3d" as const,
-  },
-  {
-    id: "ai-video",
-    number: "03",
-    title: "AI Video & Creative Production",
-    description:
-      "Studio-directed AI and 3D commercial films built for product launches, paid social campaigns, and brand storytelling.",
-    highlights: [
-      "Photoreal product reveals & narrative ad spots",
-      "Multi-aspect deliverables (16:9, 9:16, 1:1) ready for ads",
-      "Sound design, kinetic typography & hook variations",
-    ],
-    href: "/offerings?service=ai-video",
-    accentBg: "bg-orange-50 border-orange-100",
-    accentText: "text-orange-700",
-    badge: "Cinema & Motion",
-    icon: Film,
-    visualType: "video" as const,
-  },
-  {
-    id: "branding-design",
-    number: "04",
-    title: "Branding & Digital Design",
-    description:
-      "Distinctive visual identity systems and digital design languages that unify your website, product UI, and campaign assets.",
-    highlights: [
-      "Brand identity systems, color palettes & type hierarchy",
-      "Reusable Figma & code-ready UI component libraries",
-      "Art direction guidelines across web and motion media",
+      "Brand identity systems & design languages",
+      "Photoreal 3D & AI commercial ad production",
+      "Campaign strategy & kinetic visual storytelling",
     ],
     href: "/offerings?service=branding-design",
-    accentBg: "bg-slate-100 border-slate-200",
-    accentText: "text-slate-800",
-    badge: "Brand Systems",
+    accentBg: "bg-fuchsia-50 border-fuchsia-100 text-fuchsia-700",
     icon: Palette,
-    visualType: "brand" as const,
   },
   {
-    id: "ai-automation",
-    number: "05",
-    title: "AI Solutions & Automation",
+    id: "digital",
+    division: "Yuvanika Digital",
+    badge: "Digital Engineering",
+    tagline: "High-performance 3D WebGL experiences, Next.js web platforms & e-commerce.",
     description:
-      "Custom AI-powered assistants, internal workflow automation, and smart customer touchpoints tailored to your business processes.",
+      "We engineer lightning-fast digital flagship platforms and immersive 3D WebGL product stages designed for exceptional performance, engagement, and conversion.",
     highlights: [
-      "Workflow automation across CRM, forms & operations",
-      "Custom AI assistants grounded in your business data",
-      "API integrations with clean security & guardrails",
+      "Next.js web platforms & conversion architecture",
+      "Interactive 3D WebGL product configurators",
+      "Core Web Vitals tuning & responsive design",
+    ],
+    href: "/offerings?service=3d-interactive",
+    accentBg: "bg-blue-50 border-blue-100 text-blue-700",
+    icon: Globe,
+  },
+  {
+    id: "intelligence",
+    division: "Yuvanika Intelligence",
+    badge: "Applied AI & Automation",
+    tagline: "Custom AI workflows, voice/chat agents & intelligent operational automation.",
+    description:
+      "We build and deploy pragmatic artificial intelligence systems, custom AI assistants, and automated workflows that streamline operations and accelerate growth.",
+    highlights: [
+      "Custom AI assistants & conversational agents",
+      "Intelligent operational workflow automation",
+      "Secure API integrations & business intelligence",
     ],
     href: "/offerings?service=ai-automation",
-    accentBg: "bg-emerald-50 border-emerald-100",
-    accentText: "text-emerald-700",
-    badge: "Applied AI",
+    accentBg: "bg-emerald-50 border-emerald-100 text-emerald-700",
     icon: Cpu,
-    visualType: "ai" as const,
   },
 ];
 
 const WHY_YUVANIKA = [
   {
     icon: Sparkles,
-    title: "Creative & Technical Expertise",
-    description:
-      "Visual direction, 3D craft, modern web engineering, and applied AI delivered by one cohesive team.",
+    title: "Creative Thinking & Technical Execution",
+    description: "A rare hybrid of world-class design craft and rigorous engineering expertise under one roof.",
   },
   {
     icon: Layers,
-    title: "Integrated Digital Capabilities",
-    description:
-      "Your brand identity, website, 3D assets, commercial films, and AI workflows share one consistent architecture.",
+    title: "Strategy-Led Approach",
+    description: "Every pixel and workflow is grounded in brand clarity, positioning, and measurable business impact.",
   },
   {
     icon: Target,
-    title: "Business-Focused Solutions",
-    description:
-      "Every deliverable is structured around buyer clarity, engagement, and measurable commercial utility.",
+    title: "Modern Technology & AI Capabilities",
+    description: "Leveraging cutting-edge Next.js architecture, Three.js spatial stages, and applied AI systems.",
   },
   {
-    icon: Sliders,
-    title: "Flexible Engagement Models",
-    description:
-      "Start with a focused launch tier, bundle multiple disciplines, or scope a tailored multi-phase build.",
-  },
-  {
-    icon: Globe2,
-    title: "India & International Delivery",
-    description:
-      "Serving ambitious teams across India and global markets with IST, GMT, EST, and PST collaboration windows.",
+    icon: Workflow,
+    title: "Meaningful Business Outcomes",
+    description: "Focused on turning attention into customer engagement, loyalty, and undeniable commercial growth.",
   },
 ];
 
 const PROCESS_STEPS = [
-  {
-    step: "01",
-    title: "Discover",
-    description:
-      "Align on business objectives, audience expectations, existing assets, and technical requirements.",
-  },
-  {
-    step: "02",
-    title: "Strategise",
-    description:
-      "Define information architecture, creative direction, milestone scope, and technical stack boundaries.",
-  },
-  {
-    step: "03",
-    title: "Create",
-    description:
-      "Design and engineer web interfaces, 3D stages, AI video cuts, brand assets, and automation pipelines.",
-  },
-  {
-    step: "04",
-    title: "Refine",
-    description:
-      "Review staging builds through our Client Portal with structured feedback, QA, and performance tuning.",
-  },
-  {
-    step: "05",
-    title: "Deliver",
-    description:
-      "Deploy cleanly to production with handover documentation, final masters, and post-launch readiness.",
-  },
+  { step: "01", title: "Discover", description: "Understand the business, audience, objectives, and existing digital assets." },
+  { step: "02", title: "Strategise", description: "Define the creative direction, technical approach, and milestone scope." },
+  { step: "03", title: "Create", description: "Design, build, and bring the brand experience to life with precision craft." },
+  { step: "04", title: "Deliver", description: "Launch, refine, and support the outcome with thorough handovers and portal review." },
 ];
 
-const HOME_FAQS: FaqItem[] = [
-  {
-    question: "What services does Yuvanika Studio provide?",
-    answer:
-      "We offer five core capabilities: Website Design & Development, 3D & Interactive Experiences, AI Video & Creative Production, Branding & Digital Design, and AI Solutions & Automation—available individually or as integrated bundles.",
-  },
-  {
-    question: "Do you work with clients outside India?",
-    answer:
-      "Yes. Yuvanika Studio serves businesses across India as well as international clients, with discovery scheduling across IST, GMT, EST, and PST and transparent USD and INR scoping.",
-  },
-  {
-    question: "How does your Scope Builder and pricing process work?",
-    answer:
-      "Our Scope Builder lets you choose your services, starter tier, and timeline preferences to receive a structured delivery roadmap. After brief review, we share a custom commercial proposal tailored to your exact scope.",
-  },
-  {
-    question: "How do clients review work and approve milestones?",
-    answer:
-      "Active engagements include access to our Client Portal, where stakeholders track progress, approve completed milestones, and submit structured revision notes in one place.",
-  },
+const HOME_FAQS = [
+  { question: "What makes Yuvanika Studio different?", answer: "We combine three specialized divisions—Creative, Digital, and Intelligence—for end-to-end execution." },
+  { question: "Do you work with international clients?", answer: "Yes, serving global markets across IST, GMT, EST, and PST." },
+  { question: "How do we get started?", answer: "Use our Scope Builder to configure your exact services and tiers instantly." },
+  { question: "How do active clients track progress?", answer: "Clients receive dedicated access to our Client Portal for milestones and revisions." },
 ];
-
-function ServiceCardVisual({
-  type,
-}: {
-  type: "web" | "3d" | "video" | "brand" | "ai";
-}) {
-  if (type === "web") {
-    return (
-      <div
-        aria-hidden="true"
-        className="mb-5 rounded-xl border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-slate-50 p-3.5"
-      >
-        <div className="flex items-center gap-1.5 mb-2.5">
-          <span className="h-2 w-2 rounded-full bg-slate-300" />
-          <span className="h-2 w-2 rounded-full bg-slate-300" />
-          <span className="h-2 w-2 rounded-full bg-blue-400" />
-          <span className="ml-2 h-2 w-20 rounded-full bg-slate-200" />
-        </div>
-        <div className="grid grid-cols-3 gap-2">
-          <div className="col-span-2 rounded-lg bg-white border border-slate-200/80 p-2.5 space-y-1.5">
-            <div className="h-2 w-16 rounded bg-blue-600/80" />
-            <div className="h-2 w-full rounded bg-slate-200" />
-            <div className="h-2 w-4/5 rounded bg-slate-100" />
-          </div>
-          <div className="rounded-lg bg-slate-950 p-2.5 flex flex-col justify-between">
-            <div className="h-2 w-8 rounded bg-blue-400" />
-            <div className="h-4 w-full rounded bg-white/15" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (type === "3d") {
-    return (
-      <div
-        aria-hidden="true"
-        className="mb-5 rounded-xl border border-indigo-100 bg-slate-950 p-3.5 text-white"
-      >
-        <div className="flex items-center justify-between text-[10px] font-mono-code text-slate-400 mb-2">
-          <span>WEBGL · INTERACTIVE STAGE</span>
-          <span className="text-blue-400">360°</span>
-        </div>
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex h-14 w-14 items-center justify-center rounded-lg border border-white/15 bg-white/5">
-            <Box className="h-7 w-7 text-blue-400" />
-          </div>
-          <div className="flex-1 space-y-1.5">
-            <div className="flex items-center justify-between text-[10px] font-mono-code text-slate-300">
-              <span>Orbit</span>
-              <span>Hotspots</span>
-              <span>PBR</span>
-            </div>
-            <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-              <div className="h-full w-3/4 rounded-full bg-blue-500" />
-            </div>
-            <div className="h-1.5 w-2/3 rounded-full bg-white/15" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (type === "video") {
-    return (
-      <div
-        aria-hidden="true"
-        className="mb-5 rounded-xl border border-orange-100 bg-gradient-to-br from-slate-950 to-slate-900 p-3.5 text-white"
-      >
-        <div className="flex items-center justify-between text-[10px] font-mono-code text-slate-400 mb-2">
-          <span>16:9 · 9:16 · 1:1</span>
-          <span className="text-orange-400">REC · 4K</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <div className="flex h-12 w-16 items-center justify-center rounded-lg border border-white/15 bg-white/5">
-            <Film className="h-5 w-5 text-orange-400" />
-          </div>
-          <div className="flex-1 space-y-2">
-            <div className="flex gap-1">
-              <div className="h-3 flex-1 rounded bg-orange-500/80" />
-              <div className="h-3 flex-1 rounded bg-blue-500/70" />
-              <div className="h-3 w-8 rounded bg-white/20" />
-            </div>
-            <div className="h-1.5 w-4/5 rounded bg-white/15" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (type === "brand") {
-    return (
-      <div
-        aria-hidden="true"
-        className="mb-5 rounded-xl border border-slate-200 bg-slate-50 p-3.5"
-      >
-        <div className="flex items-center justify-between mb-2.5">
-          <span className="font-display text-sm font-bold text-slate-950">
-            Aa Bb Cc
-          </span>
-          <div className="flex items-center gap-1.5">
-            <span className="h-4 w-4 rounded-full bg-slate-950" />
-            <span className="h-4 w-4 rounded-full bg-blue-600" />
-            <span className="h-4 w-4 rounded-full bg-slate-300" />
-          </div>
-        </div>
-        <div className="grid grid-cols-3 gap-2">
-          <div className="rounded-md border border-slate-200 bg-white px-2 py-1.5 text-[10px] font-mono-code text-slate-600">
-            Identity
-          </div>
-          <div className="rounded-md border border-slate-200 bg-white px-2 py-1.5 text-[10px] font-mono-code text-slate-600">
-            UI Kit
-          </div>
-          <div className="rounded-md border border-slate-200 bg-white px-2 py-1.5 text-[10px] font-mono-code text-slate-600">
-            System
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div
-      aria-hidden="true"
-      className="mb-5 rounded-xl border border-emerald-100 bg-gradient-to-br from-emerald-50/70 via-white to-slate-50 p-3.5"
-    >
-      <div className="flex items-center justify-between text-[10px] font-mono-code text-emerald-800 mb-2.5">
-        <span>WORKFLOW PIPELINE</span>
-        <span>AUTO</span>
-      </div>
-      <div className="flex items-center gap-2">
-        <span className="rounded-lg border border-emerald-200 bg-white px-2.5 py-1.5 text-[10px] font-mono-code font-semibold text-slate-800">
-          Trigger
-        </span>
-        <span className="h-px flex-1 bg-emerald-300" />
-        <span className="rounded-lg bg-slate-950 px-2.5 py-1.5 text-[10px] font-mono-code font-semibold text-white">
-          AI Agent
-        </span>
-        <span className="h-px flex-1 bg-emerald-300" />
-        <span className="rounded-lg border border-emerald-200 bg-emerald-600 px-2.5 py-1.5 text-[10px] font-mono-code font-semibold text-white">
-          Action
-        </span>
-      </div>
-    </div>
-  );
-}
 
 export default async function HomePage() {
   let featuredItems = await prisma.portfolioItem.findMany({
@@ -409,144 +141,127 @@ export default async function HomePage() {
     });
   }
 
-  const indicativePricing = [
-    {
-      name: "Website Design & Development",
-      catalog: SERVICE_CATALOG.WEB_2D,
-      href: "/offerings?service=website-design",
-      scopeSummary: "Responsive pages, UI architecture, SEO setup & launch QA",
-    },
-    {
-      name: "3D & Interactive Experiences",
-      catalog: SERVICE_CATALOG.WEB_3D,
-      href: "/offerings?service=3d-interactive",
-      scopeSummary: "Custom WebGL hero, interactive controls & mobile 2D fallback",
-    },
-    {
-      name: "AI Video & Creative Production",
-      catalog: SERVICE_CATALOG.AD_VIDEO,
-      href: "/offerings?service=ai-video",
-      scopeSummary: "Photoreal reveal spot, multi-aspect cuts & kinetic captions",
-    },
-  ];
-
   return (
     <div>
-      {/* Section 1 – Hero */}
-      <StudioShowreelSection />
+      {/* 1. Hero Section */}
+      <section className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-16 sm:py-20 lg:py-24">
+        <div className="agency-container space-y-12">
+          <div className="mx-auto max-w-4xl text-center space-y-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-1.5 shadow-xs">
+              <Sparkles className="h-4 w-4 text-[var(--brand-accent)]" />
+              <span className="font-mono-code text-xs font-semibold uppercase tracking-[0.2em] text-[var(--text-primary)]">
+                Yuvanika Studio · Creative · Digital · Intelligence
+              </span>
+            </div>
 
-      {/* Section 2 – Capabilities */}
-      <section className="border-b border-slate-200 bg-[#F8FAFC]">
-        <div className="agency-container agency-section space-y-10">
-          <SectionHeading
-            eyebrow="Capabilities"
-            title="A Creative, Digital & Technology Agency Built for Modern Brands"
-            description="Serving businesses across India and international markets, Yuvanika Studio brings design, web engineering, interactive 3D, AI video production, and intelligent automation together under one roof."
-            action={
-              <ButtonLink href="/about" variant="secondary" size="md">
-                About Yuvanika Studio
+            <h1 className="font-display text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-6xl lg:text-7xl leading-[1.08]">
+              Make Your Brand <span className="text-[var(--brand-accent)] underline decoration-[var(--brand-accent)]/40 underline-offset-8">Impossible to Ignore</span>.
+            </h1>
+
+            <p className="mx-auto max-w-2xl text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
+              We bring creativity, digital experiences and intelligent technology together to help ambitious businesses stand out, connect with audiences and grow.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+              <ButtonLink href="/estimate" variant="primary" size="lg" className="w-full sm:w-auto">
+                <span>Start a Project</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </ButtonLink>
-            }
-          />
+              <ButtonLink href="/offerings" variant="secondary" size="lg" className="w-full sm:w-auto">
+                <span>Explore Our Services</span>
+              </ButtonLink>
+            </div>
+          </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {CAPABILITIES_OVERVIEW.map((cap) => {
-              const Icon = cap.icon;
-              return (
-                <div
-                  key={cap.number}
-                  className="sleek-card rounded-2xl p-5 flex flex-col justify-between gap-4"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono-code text-xs font-bold text-blue-600">
-                      {cap.number}
-                    </span>
-                    <Icon className="h-4 w-4 text-slate-700" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-base font-bold text-slate-950">
-                      {cap.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                      {cap.summary}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
+          {/* Premium Visual / Showreel Area */}
+          <div className="mt-8">
+            <StudioShowreelSection />
           </div>
         </div>
       </section>
 
-      {/* Section 3 – Services (5 Visually Distinctive Cards) */}
-      <section id="services" className="bg-white border-b border-slate-200">
-        <div className="agency-container agency-section space-y-10">
+      {/* 2. Brand Positioning Section */}
+      <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] py-16 sm:py-20">
+        <div className="agency-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6 space-y-4">
+              <span className="font-mono-code text-xs font-bold uppercase tracking-widest text-[var(--brand-accent)]">
+                Studio Positioning
+              </span>
+              <h2 className="font-display text-3xl font-extrabold text-[var(--text-primary)] sm:text-4xl lg:text-5xl leading-tight">
+                Creativity with Purpose. Technology with Intelligence.
+              </h2>
+              <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+                Modern brands cannot rely on surface aesthetics alone, nor can they succeed with purely technical execution. Yuvanika Studio bridges the gap between emotive design craft and high-performance engineering.
+              </p>
+            </div>
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="sleek-card rounded-2xl p-6 space-y-3">
+                <span className="font-mono-code text-xs font-bold text-[var(--brand-accent)]">01 / Craft</span>
+                <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">Cinematic &amp; Visual Distinction</h3>
+                <p className="text-xs text-[var(--text-secondary)]">Ad films, 3D worlds, and design systems that capture immediate attention.</p>
+              </div>
+              <div className="sleek-card rounded-2xl p-6 space-y-3">
+                <span className="font-mono-code text-xs font-bold text-[var(--brand-accent)]">02 / System</span>
+                <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">Scalable Engineering</h3>
+                <p className="text-xs text-[var(--text-secondary)]">Lightning-fast Next.js platforms and robust AI workflows built for growth.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Three Business Divisions */}
+      <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-16 sm:py-20">
+        <div className="agency-container space-y-12">
           <SectionHeading
-            eyebrow="Our Services"
-            title="Five Specialized Disciplines. One Integrated Partner."
-            description="Choose a focused service track or combine capabilities into a unified digital launch."
-            action={
-              <Link
-                href="/offerings"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-900"
-              >
-                <span>Compare All Tiers &amp; Boundaries</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            }
+            eyebrow="Our Divisions"
+            title="Three Specialized Divisions. One Unified Studio."
+            description="Explore our core practices tailored to elevate every dimension of your brand."
           />
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {SERVICE_CARDS.map((service) => {
-              const Icon = service.icon;
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+            {BUSINESS_DIVISIONS_HOMEPAGE.map((div) => {
+              const Icon = div.icon;
               return (
                 <article
-                  key={service.id}
-                  className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
+                  key={div.id}
+                  className="sleek-card group rounded-3xl p-8 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
                 >
-                  <div>
-                    <ServiceCardVisual type={service.visualType} />
-
-                    <div className="flex items-center justify-between gap-3">
-                      <span
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono-code text-[11px] font-semibold uppercase tracking-wider ${service.accentBg} ${service.accentText}`}
-                      >
-                        <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                        {service.badge}
+                  <div className="space-y-6">
+                    <div className="flex items-center justify-between">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] px-3 py-1 font-mono-code text-xs font-semibold text-[var(--text-primary)] bg-[var(--bg-subtle)]">
+                        <Icon className="h-4 w-4 text-[var(--brand-accent)]" aria-hidden="true" />
+                        {div.badge}
                       </span>
-                      <span className="font-mono-code text-xs font-semibold text-slate-400">
-                        {service.number}
-                      </span>
+                      <span className="font-mono-code text-xs text-[var(--text-muted)]">Division</span>
                     </div>
 
-                    <h3 className="mt-4 font-display text-xl font-bold text-slate-950 group-hover:text-blue-700 transition-colors">
-                      {service.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                      {service.description}
-                    </p>
+                    <div>
+                      <h3 className="font-display text-2xl font-bold text-[var(--text-primary)] group-hover:text-[var(--brand-accent)] transition-colors">
+                        {div.division}
+                      </h3>
+                      <p className="mt-2 text-xs font-mono-code font-medium text-[var(--brand-accent)]">
+                        {div.tagline}
+                      </p>
+                      <p className="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+                        {div.description}
+                      </p>
+                    </div>
 
-                    <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4 text-xs text-slate-700">
-                      {service.highlights.map((item) => (
-                        <li key={item} className="flex items-start gap-2">
-                          <CheckCircle2
-                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-600"
-                            aria-hidden="true"
-                          />
-                          <span>{item}</span>
+                    <ul className="space-y-2.5 pt-4 border-t border-[var(--border-subtle)] text-xs text-[var(--text-primary)]">
+                      {div.highlights.map((h) => (
+                        <li key={h} className="flex items-center gap-2">
+                          <CheckCircle2 className="h-4 w-4 text-[var(--brand-accent)] shrink-0" aria-hidden="true" />
+                          <span>{h}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-slate-100">
-                    <ButtonLink
-                      href={service.href}
-                      variant="dark"
-                      size="sm"
-                      className="w-full rounded-xl"
-                    >
-                      <span>View Details</span>
+                  <div className="mt-8 pt-4 border-t border-[var(--border-subtle)]">
+                    <ButtonLink href={div.href} variant="dark" size="sm" className="w-full">
+                      <span>Explore Division Tiers</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </ButtonLink>
                   </div>
@@ -557,13 +272,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Section 4 – Featured Work (Actual Portfolio Items Only) */}
-      <section className="bg-[#F8FAFC] border-b border-slate-200">
-        <div className="agency-container agency-section space-y-10">
+      {/* 4. Featured Work */}
+      <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] py-16 sm:py-20">
+        <div className="agency-container space-y-10">
           <SectionHeading
-            eyebrow="Featured Work"
-            title="Selected Portfolio & Interactive Demos"
-            description="Explore live interactive builds and commercial productions directly from our studio catalog."
+            eyebrow="Selected Work"
+            title="Featured Projects &amp; Interactive Demos"
+            description="Explore live WebGL experiences, brand revamps, and commercial films from our portfolio."
             action={
               <ButtonLink href="/work" variant="secondary" size="md">
                 <span>View All Work</span>
@@ -573,20 +288,19 @@ export default async function HomePage() {
           />
 
           {featuredItems.length > 0 ? (
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:items-stretch">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               {featuredItems.map((item) => (
                 <PortfolioCard key={item.id} item={item} />
               ))}
             </div>
           ) : (
             <div className="sleek-card rounded-2xl p-8 text-center">
-              <p className="text-sm text-slate-600">
-                Explore our interactive 3D, 2D web, and video showcases on the
-                Our Work page.
+              <p className="text-sm text-[var(--text-secondary)]">
+                Explore our interactive 3D, web engineering, and ad video showcases on our work page.
               </p>
               <div className="mt-4">
                 <ButtonLink href="/work" variant="primary" size="md">
-                  Open Work &amp; Showreel
+                  Browse Portfolio
                 </ButtonLink>
               </div>
             </div>
@@ -594,30 +308,27 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Section 5 – Why Yuvanika */}
-      <section className="bg-white border-b border-slate-200">
-        <div className="agency-container agency-section space-y-10">
+      {/* 5. Why Yuvanika Studio */}
+      <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-16 sm:py-20">
+        <div className="agency-container space-y-12">
           <SectionHeading
-            eyebrow="Why Yuvanika"
-            title="Built for Clarity, Craft, and Reliable Execution"
-            description="What sets our studio apart for growing brands in India and worldwide."
+            eyebrow="Why Yuvanika Studio"
+            title="Built for Clarity, Craft, and Results"
+            description="What sets our studio apart for ambitious brands across India and global markets."
           />
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {WHY_YUVANIKA.map((item) => {
               const Icon = item.icon;
               return (
-                <div
-                  key={item.title}
-                  className="sleek-card rounded-2xl p-5 flex flex-col gap-3"
-                >
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-600">
+                <div key={item.title} className="sleek-card rounded-2xl p-6 space-y-4">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--brand-accent)]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <h3 className="font-display text-base font-bold text-slate-950">
+                  <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
                     {item.title}
                   </h3>
-                  <p className="text-xs leading-relaxed text-slate-600">
+                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                     {item.description}
                   </p>
                 </div>
@@ -627,43 +338,32 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Section 6 – Our Process */}
-      <section className="bg-[#F8FAFC] border-b border-slate-200">
-        <div className="agency-container agency-section space-y-10">
+      {/* 6. Our Process */}
+      <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] py-16 sm:py-20">
+        <div className="agency-container space-y-12">
           <SectionHeading
             eyebrow="Our Process"
-            title="Discover → Strategise → Create → Refine → Deliver"
-            description="A transparent five-stage delivery rhythm from initial discovery to production launch."
+            title="Discover → Strategise → Create → Deliver"
+            description="A transparent four-stage delivery rhythm from initial brief to production launch."
           />
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {PROCESS_STEPS.map((phase, idx) => (
-              <div
-                key={phase.step}
-                className="relative sleek-card rounded-2xl p-5 flex flex-col justify-between gap-4"
-              >
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {PROCESS_STEPS.map((step, idx) => (
+              <div key={step.step} className="sleek-card relative rounded-2xl p-6 space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-950 font-mono-code text-xs font-bold text-white">
-                    {phase.step}
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--text-primary)] font-mono-code text-xs font-bold text-[var(--bg-canvas)]">
+                    {step.step}
                   </span>
-                  {idx < PROCESS_STEPS.length - 1 ? (
-                    <ArrowRight
-                      className="hidden lg:block h-4 w-4 text-slate-400"
-                      aria-hidden="true"
-                    />
-                  ) : (
-                    <Compass
-                      className="h-4 w-4 text-blue-600"
-                      aria-hidden="true"
-                    />
+                  {idx < PROCESS_STEPS.length - 1 && (
+                    <ArrowRight className="hidden lg:block h-4 w-4 text-[var(--text-muted)]" aria-hidden="true" />
                   )}
                 </div>
                 <div>
-                  <h3 className="font-display text-lg font-bold text-slate-950">
-                    {phase.title}
+                  <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
+                    {step.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                    {phase.description}
+                  <p className="mt-2 text-xs text-[var(--text-secondary)] leading-relaxed">
+                    {step.description}
                   </p>
                 </div>
               </div>
@@ -672,113 +372,26 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Section 7 – Pricing Preview */}
-      <section className="bg-white border-b border-slate-200">
-        <div className="agency-container agency-section space-y-10">
-          <SectionHeading
-            eyebrow="Pricing Preview"
-            title="Indicative Starting Investment by Discipline"
-            description="Transparent starting baselines in INR and USD for core launch tiers—tailored after reviewing your exact project brief."
-            action={
-              <Link
-                href="/offerings"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-900"
-              >
-                <span>View Detailed Service Pricing &amp; Tiers</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            }
-          />
-
-          <div className="grid gap-6 md:grid-cols-3">
-            {indicativePricing.map((item) => (
-              <div
-                key={item.name}
-                className="sleek-card rounded-2xl p-6 flex flex-col justify-between gap-5"
-              >
-                <div className="space-y-3">
-                  <span className="font-mono-code text-[11px] font-semibold uppercase tracking-wider text-blue-700">
-                    Starting From · ~{item.catalog.baseWeeks} Weeks
-                  </span>
-                  <h3 className="font-display text-xl font-bold text-slate-950">
-                    {item.name}
-                  </h3>
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
-                    <p className="font-display text-2xl font-bold text-slate-950">
-                      {formatINR(item.catalog.baseMin)}{" "}
-                      <span className="text-sm font-medium text-slate-500">
-                        / {formatCurrency(item.catalog.baseMin)}
-                      </span>
-                    </p>
-                    <p className="mt-1 text-[11px] text-slate-500">
-                      Indicative entry tier baseline
-                    </p>
-                  </div>
-                  <p className="text-xs leading-relaxed text-slate-600">
-                    {item.scopeSummary}
-                  </p>
-                </div>
-
-                <Link
-                  href={item.href}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-900"
-                >
-                  <span>Inspect Tier Scope</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              </div>
-            ))}
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-start gap-3">
-              <Workflow
-                className="mt-0.5 h-5 w-5 text-blue-600 shrink-0"
-                aria-hidden="true"
-              />
-              <p className="text-xs sm:text-sm text-slate-700">
-                <strong className="text-slate-950">
-                  Branding &amp; Digital Design
-                </strong>{" "}
-                and{" "}
-                <strong className="text-slate-950">
-                  AI Solutions &amp; Automation
-                </strong>{" "}
-                are scoped per brand architecture and integration complexity.
-              </p>
-            </div>
-            <ButtonLink
-              href="/estimate"
-              variant="secondary"
-              size="sm"
-              className="shrink-0"
-            >
-              Configure Your Scope →
-            </ButtonLink>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 8 – FAQs */}
-      <section className="bg-[#F8FAFC] border-b border-slate-200">
-        <div className="agency-container agency-section space-y-8">
+      {/* FAQs */}
+      <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-16 sm:py-20">
+        <div className="agency-container space-y-10">
           <SectionHeading
             eyebrow="FAQs"
-            title="Questions Clients Often Ask"
-            description="Clear answers on collaboration, scoping, timelines, and project tracking."
+            title="Frequently Asked Questions"
+            description="Clear answers about our studio engagements, capabilities, and client collaboration."
           />
           <FaqAccordion items={HOME_FAQS} />
         </div>
       </section>
 
-      {/* Section 9 – Final CTA */}
-      <section className="bg-white">
-        <div className="agency-container agency-section">
+      {/* 7. Final Conversion Section */}
+      <section className="bg-[var(--bg-subtle)] py-16 sm:py-24">
+        <div className="agency-container">
           <CtaBanner
-            eyebrow="Start With Yuvanika Studio"
-            title="Have a Project in Mind?"
-            description="Let's turn your ideas into meaningful digital experiences."
-            primaryCta={{ label: "Start Your Project", href: "/estimate" }}
+            eyebrow="Let's Collaborate"
+            title="Have an idea worth making impossible to ignore?"
+            description="Let's turn your next big idea into something people remember."
+            primaryCta={{ label: "Start a Project", href: "/estimate" }}
             secondaryCta={{ label: "Explore Our Services", href: "/offerings" }}
           />
         </div>

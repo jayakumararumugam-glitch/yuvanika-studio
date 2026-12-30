@@ -16,7 +16,7 @@ export function Breadcrumbs({
 }) {
   return (
     <nav aria-label="Breadcrumb" className={className}>
-      <ol className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+      <ol className="flex flex-wrap items-center gap-1.5 text-xs text-[var(--text-muted)]">
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
           return (
@@ -24,13 +24,13 @@ export function Breadcrumbs({
               {idx > 0 && (
                 <ChevronRight
                   aria-hidden="true"
-                  className="h-3.5 w-3.5 text-slate-400"
+                  className="h-3.5 w-3.5 text-[var(--text-muted)]"
                 />
               )}
               {item.href && !isLast ? (
                 <Link
                   href={item.href}
-                  className="font-medium text-slate-600 transition-colors hover:text-slate-950"
+                  className="font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
                 >
                   {item.label}
                 </Link>
@@ -39,8 +39,8 @@ export function Breadcrumbs({
                   aria-current={isLast ? "page" : undefined}
                   className={
                     isLast
-                      ? "font-semibold text-slate-900"
-                      : "font-medium text-slate-600"
+                      ? "font-semibold text-[var(--text-primary)]"
+                      : "font-medium text-[var(--text-secondary)]"
                   }
                 >
                   {item.label}

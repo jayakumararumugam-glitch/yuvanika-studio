@@ -1,29 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  /* Core Agency Palette */
-  --bg-canvas: #f8fafc;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f1f5f9;
-  --bg-ink: #090d16;
+  /* Light Mode Palette (Default) */
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F7F8F5;
+  --text-primary: #17191C;
+  --text-secondary: #62666D;
+  --text-muted: #8E9299;
 
-  --text-primary: #090d16;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
+  --brand-accent: #A6D936;
+  --brand-accent-hover: #94c42b;
+  --brand-primary: #17191C;
+  --brand-secondary: #62666D;
 
-  /* Brand & Accent Tokens */
-  --brand-primary: #2563eb;
-  --brand-primary-hover: #1d4ed8;
-  --brand-secondary: #0f172a;
-  --brand-accent: #4f46e5;
-  --brand-warm: #ea580c;
+  --border-subtle: #E7E9E5;
+  --border-strong: #D1D5CD;
 
-  /* Borders & Elevation */
-  --border-subtle: #e2e8f0;
-  --border-strong: #cbd5e1;
   --radius-card: 1.25rem;
   --radius-panel: 1.5rem;
   --radius-control: 0.75rem;
+}
+
+[data-theme="dark"] {
+  /* Dark Mode Palette */
+  --bg-canvas: #0B0D10;
+  --bg-surface: #171B21;
+  --bg-subtle: #12151A;
+  --text-primary: #F5F5F0;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+
+  --brand-accent: #C6F45B;
+  --brand-accent-hover: #b5e34a;
+  --brand-primary: #F5F5F0;
+  --brand-secondary: #A1A1AA;
+
+  --border-subtle: #292E35;
+  --border-strong: #3F4652;
 }
 
 @layer base {
@@ -37,12 +51,11 @@
 
   body {
     background-color: var(--bg-canvas);
-    background-image:
-      radial-gradient(at 50% 0%, rgba(79, 70, 229, 0.05) 0px, transparent 52%);
     color: var(--text-primary);
     font-family: var(--font-sans), "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   a:focus-visible,
@@ -50,7 +63,7 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid var(--brand-primary);
+    outline: 2px solid var(--brand-accent);
     outline-offset: 2px;
   }
 }
@@ -68,9 +81,11 @@
 .sleek-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
   box-shadow:
-    0 10px 28px -14px rgba(15, 23, 42, 0.08),
-    0 2px 6px -1px rgba(15, 23, 42, 0.04);
+    0 10px 28px -14px rgba(0, 0, 0, 0.05),
+    0 2px 6px -1px rgba(0, 0, 0, 0.02);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .agency-container {

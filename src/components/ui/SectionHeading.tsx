@@ -42,17 +42,17 @@ export function SectionHeading({
     >
       <div className={centered ? "space-y-3" : "max-w-2xl space-y-2.5"}>
         {eyebrow && (
-          <p className="font-mono-code text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">
+          <p className="font-mono-code text-xs font-semibold uppercase tracking-[0.2em] text-[var(--brand-accent)]">
             {eyebrow}
           </p>
         )}
         <HeadingTag
-          className={`font-display font-bold tracking-tight text-slate-950 leading-[1.12] ${headingSize}`}
+          className={`font-display font-bold tracking-tight text-[var(--text-primary)] leading-[1.12] ${headingSize}`}
         >
           {title}
         </HeadingTag>
         {description && (
-          <p className="text-sm sm:text-base leading-relaxed text-slate-600">
+          <p className="text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
             {description}
           </p>
         )}
